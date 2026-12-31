@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon';
 import { useEffect, useState, type FormEvent } from 'react';
 import {
   matchProducts,
@@ -101,6 +102,7 @@ export function ProductFormScreen(props: ProductFormScreenProps) {
         <TextField
           id="commercial-name"
           label="Nome comercial"
+          icon="tag"
           value={input.commercialName}
           error={message('commercialName')}
           onChange={(value) => {
@@ -132,6 +134,7 @@ export function ProductFormScreen(props: ProductFormScreenProps) {
         <TextField
           id="active-ingredient"
           label="Princípio ativo"
+          icon="flask"
           value={input.activeIngredient}
           error={message('activeIngredient')}
           onChange={(value) => set('activeIngredient', value)}
@@ -139,13 +142,17 @@ export function ProductFormScreen(props: ProductFormScreenProps) {
         <TextField
           id="dosage"
           label="Dosagem"
+          icon="drop"
           inputMode="decimal"
           value={input.dosage}
           error={message('dosage')}
           onChange={(value) => set('dosage', value)}
         />
         <div className="field">
-          <label htmlFor="unit">Unidade da dosagem</label>
+          <label htmlFor="unit">
+            <Icon name="ruler" />
+            Unidade da dosagem
+          </label>
           <select
             id="unit"
             value={input.unit}
@@ -177,6 +184,7 @@ export function ProductFormScreen(props: ProductFormScreenProps) {
         <TextField
           id="tank-loads"
           label="Nº de bombas"
+          icon="tank"
           inputMode="decimal"
           value={input.tankLoads}
           error={message('tankLoads')}
@@ -191,9 +199,11 @@ export function ProductFormScreen(props: ProductFormScreenProps) {
           }}
         />
         <button type="submit" className="button-primary">
+          <Icon name="check" />
           Salvar produto
         </button>
         <button type="button" className="button-secondary" onClick={onCancel}>
+          <Icon name="close" />
           Cancelar
         </button>
       </form>

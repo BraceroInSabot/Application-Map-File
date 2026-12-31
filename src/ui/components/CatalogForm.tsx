@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useState, type FormEvent } from 'react';
 import type { SaveResult } from '../../application/catalog';
 import type { CatalogNameProblem } from '../../domain/catalogItem';
@@ -72,9 +73,11 @@ export function CatalogForm({
         Usar como padrão nas novas fichas
       </label>
       <button type="submit" className="button-primary" disabled={isSaving}>
+        <Icon name="check" />
         Salvar
       </button>
       <button type="button" className="button-secondary" onClick={onCancel}>
+        <Icon name="close" />
         Cancelar
       </button>
     </form>

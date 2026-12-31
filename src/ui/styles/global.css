@@ -1,6 +1,9 @@
 /* High contrast for reading in direct sunlight. No web fonts, so it works offline. */
 :root {
-  --paper: #ffffff;
+  --paper: #f2f0ef;
+  --surface: #ffffff;
+  --line: #d9d5d2;
+  --amber: #8a5a00;
   --ink: #101a14;
   --leaf: #14532d;
   --rule: #8a9a90;
@@ -81,11 +84,11 @@ button,
 
 .button-primary {
   background: var(--leaf);
-  color: var(--paper);
+  color: var(--surface);
 }
 
 .button-secondary {
-  background: var(--paper);
+  background: var(--surface);
   color: var(--leaf);
 }
 
@@ -102,10 +105,40 @@ button:disabled {
 }
 
 a.button-primary,
-a.button-secondary {
-  display: grid;
-  place-items: center;
+a.button-secondary,
+a.button-danger {
   text-decoration: none;
+}
+
+.button-primary,
+.button-secondary,
+.button-danger,
+a.button-danger,
+.text-button,
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+a.button-danger {
+  min-height: 3.25rem;
+  border-radius: 0.375rem;
+  font-size: 1.125rem;
+  font-weight: 600;
+}
+
+.icon {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
 }
 
 a:focus-visible,
@@ -134,14 +167,14 @@ textarea:focus-visible {
 .type-picker button {
   min-height: 2.75rem;
   border-color: var(--rule);
-  background: var(--paper);
+  background: var(--surface);
   color: var(--ink);
 }
 
 .type-picker button[aria-pressed='true'] {
   border-color: var(--leaf);
   background: var(--leaf);
-  color: var(--paper);
+  color: var(--surface);
 }
 
 .catalog-list {
@@ -186,7 +219,7 @@ textarea:focus-visible {
 .button-danger {
   border-color: var(--danger);
   background: var(--danger);
-  color: var(--paper);
+  color: var(--surface);
 }
 
 .catalog-form {
@@ -249,7 +282,7 @@ textarea:focus-visible {
 .field textarea {
   width: 100%;
   min-width: 0;
-  background: var(--paper);
+  background: var(--surface);
   color: var(--ink);
 }
 
@@ -306,7 +339,7 @@ textarea:focus-visible {
   padding: 0.5rem 0.75rem;
   border-width: 1px;
   border-color: var(--rule);
-  background: var(--paper);
+  background: var(--surface);
   color: var(--ink);
   font-size: 1rem;
   font-weight: 400;
@@ -395,7 +428,7 @@ h2 {
 .save-error {
   padding: 0.75rem var(--gutter);
   background: var(--danger);
-  color: var(--paper);
+  color: var(--surface);
   font-weight: 600;
 }
 
@@ -437,7 +470,7 @@ h3 {
   width: 100%;
   border: 2px solid var(--ink);
   border-radius: 0.375rem;
-  background: var(--paper);
+  background: var(--surface);
   /* The finger draws instead of scrolling the page. */
   touch-action: none;
 }
@@ -452,4 +485,122 @@ h3 {
   stroke-width: 3;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+/* A solid band, the same green as the phone's status bar. */
+.screen-header {
+  border-bottom: 0;
+  background: var(--leaf);
+  color: var(--surface);
+}
+
+.back-link {
+  color: var(--surface);
+  text-decoration: none;
+}
+
+.screen-header a:focus-visible {
+  outline-color: var(--surface);
+}
+
+.screen-actions {
+  border-top: 1px solid var(--line);
+}
+
+.field label,
+.options legend,
+.summary dt,
+.product span,
+.record-link span,
+.pendencies h2,
+.warning h2 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.field label .icon,
+.options legend .icon,
+.summary dt .icon,
+.product .icon,
+.record-link .icon {
+  color: var(--leaf);
+}
+
+/* Lists and summaries sit on white sheets over the page. */
+.catalog-row,
+.card {
+  padding: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 0.5rem;
+  background: var(--surface);
+}
+
+.catalog-row {
+  margin-bottom: 0.75rem;
+}
+
+.record-card {
+  border-left: 0.375rem solid var(--leaf);
+}
+
+.record-card:has(.status-draft) {
+  border-left-color: var(--amber);
+}
+
+.record-link {
+  gap: 0.25rem;
+}
+
+.record-link .status {
+  justify-self: start;
+  margin-top: 0.25rem;
+  font-weight: 700;
+  color: var(--leaf);
+}
+
+.record-link .status-draft,
+.record-link .status-draft .icon {
+  color: var(--amber);
+}
+
+.menu {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.menu-tile {
+  flex-direction: column;
+  gap: 0.25rem;
+  padding-block: 0.625rem;
+  font-size: 1rem;
+}
+
+.menu-tile .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.type-picker button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.text-button {
+  justify-content: flex-start;
+}
+
+.sheet-frame {
+  background: var(--surface);
+}
+
+.file-button {
+  display: flex;
+}
+
+.screen-content > p + .catalog-list {
+  margin-top: 0.75rem;
 }

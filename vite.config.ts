@@ -23,7 +23,7 @@ export default defineConfig(({ mode }) => ({
         lang: 'pt-BR',
         display: 'standalone',
         theme_color: THEME_COLOR,
-        background_color: '#ffffff',
+        background_color: '#f2f0ef',
         icons: [
           { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
           { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },

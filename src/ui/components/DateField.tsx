@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { formatDate } from '../../domain/formatDate';
 
 interface DateFieldProps {
@@ -16,7 +17,10 @@ export function DateField({ id, label, value, error, min, max, onChange }: DateF
 
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>
+        <Icon name="calendar" />
+        {label}
+      </label>
       <input
         id={id}
         type="date"

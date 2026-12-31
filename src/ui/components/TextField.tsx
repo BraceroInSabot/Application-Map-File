@@ -1,8 +1,10 @@
+import { Icon, type IconName } from './Icon';
 import type { ReactNode } from 'react';
 
 interface TextFieldProps {
   id: string;
   label: string;
+  icon?: IconName;
   value: string;
   error?: string;
   inputMode?: 'text' | 'decimal';
@@ -10,12 +12,15 @@ interface TextFieldProps {
   children?: ReactNode;
 }
 
-export function TextField({ id, label, value, error, inputMode = 'text', onChange, children }: TextFieldProps) {
+export function TextField({ id, label, icon, value, error, inputMode = 'text', onChange, children }: TextFieldProps) {
   const errorId = `${id}-error`;
 
   return (
     <div className="field">
-      <label htmlFor={id}>{label}</label>
+      <label htmlFor={id}>
+        {icon && <Icon name={icon} />}
+        {label}
+      </label>
       <input
         id={id}
         value={value}

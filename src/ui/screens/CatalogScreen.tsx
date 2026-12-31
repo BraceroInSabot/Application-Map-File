@@ -1,7 +1,8 @@
+import { Icon } from '../components/Icon';
 import { useState } from 'react';
 import type { Catalog } from '../../application/catalog';
 import { CATALOG_TYPES, type CatalogItem, type CatalogType } from '../../domain/catalogItem';
-import { CATALOG_LABELS } from '../catalogLabels';
+import { CATALOG_ICONS, CATALOG_LABELS } from '../catalogLabels';
 import { CatalogForm } from '../components/CatalogForm';
 import { CatalogRow } from '../components/CatalogRow';
 import { ScreenHeader } from '../components/ScreenHeader';
@@ -19,6 +20,7 @@ export function CatalogScreen({ catalog }: { catalog: Catalog }) {
       <nav className="type-picker" aria-label="Tipo de cadastro">
         {CATALOG_TYPES.map((option) => (
           <button key={option} type="button" aria-pressed={option === type} onClick={() => setType(option)}>
+            <Icon name={CATALOG_ICONS[option]} />
             {CATALOG_LABELS[option].title}
           </button>
         ))}
@@ -85,6 +87,7 @@ function CatalogSection({ catalog, type }: { catalog: Catalog; type: CatalogType
       </main>
       <footer className="screen-actions">
         <button type="button" className="button-primary" onClick={() => setEditing('new')}>
+          <Icon name="plus" />
           Adicionar {noun}
         </button>
       </footer>

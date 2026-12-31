@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useState } from 'react';
 import type { CatalogItem } from '../../domain/catalogItem';
 
@@ -21,9 +22,11 @@ export function CatalogRow({ item, onEdit, onRemove }: CatalogRowProps) {
           <p>Excluir este cadastro? Fichas já salvas não mudam.</p>
           <div className="row-actions">
             <button type="button" className="button-danger" onClick={onRemove}>
+              <Icon name="trash" />
               Confirmar exclusão
             </button>
             <button type="button" className="button-secondary" onClick={() => setIsConfirming(false)}>
+              <Icon name="close" />
               Manter
             </button>
           </div>
@@ -31,6 +34,7 @@ export function CatalogRow({ item, onEdit, onRemove }: CatalogRowProps) {
       ) : (
         <div className="row-actions">
           <button type="button" className="button-secondary" onClick={onEdit} aria-label={`Editar ${item.name}`}>
+            <Icon name="edit" />
             Editar
           </button>
           <button
@@ -39,6 +43,7 @@ export function CatalogRow({ item, onEdit, onRemove }: CatalogRowProps) {
             onClick={() => setIsConfirming(true)}
             aria-label={`Excluir ${item.name}`}
           >
+            <Icon name="trash" />
             Excluir
           </button>
         </div>

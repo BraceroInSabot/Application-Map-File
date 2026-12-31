@@ -1,3 +1,4 @@
+import { Icon } from './Icon';
 import { useState } from 'react';
 import { OPTIONAL_FIELDS, type OptionalField, type OptionalInput } from '../../domain/optionalFields';
 import { OPTIONAL_LABELS } from '../optionalLabels';
@@ -46,9 +47,11 @@ export function OptionalFields({ values, areaError, onChange }: OptionalFieldsPr
                 <p>Ocultar apaga o que foi preenchido.</p>
                 <div className="row-actions">
                   <button type="button" className="button-danger" onClick={() => hide(field)}>
+                    <Icon name="trash" />
                     Ocultar e apagar
                   </button>
                   <button type="button" className="button-secondary" onClick={() => setConfirming(null)}>
+                    <Icon name="close" />
                     Manter
                   </button>
                 </div>
@@ -60,6 +63,7 @@ export function OptionalFields({ values, areaError, onChange }: OptionalFieldsPr
                 aria-label={`Ocultar ${label}`}
                 onClick={() => (values[field]?.trim() ? setConfirming(field) : hide(field))}
               >
+                <Icon name="eyeOff" />
                 Ocultar
               </button>
             )}
@@ -75,6 +79,7 @@ export function OptionalFields({ values, areaError, onChange }: OptionalFieldsPr
             aria-expanded={isChoosing}
             onClick={() => setIsChoosing(!isChoosing)}
           >
+            <Icon name="plus" />
             Incluir mais campos
           </button>
           {isChoosing && (

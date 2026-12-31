@@ -1,7 +1,8 @@
+import { Icon } from './Icon';
 import { useState } from 'react';
 import type { Catalog } from '../../application/catalog';
 import type { CatalogType } from '../../domain/catalogItem';
-import { CATALOG_LABELS } from '../catalogLabels';
+import { CATALOG_ICONS, CATALOG_LABELS } from '../catalogLabels';
 import { useCatalogItems } from '../hooks/useCatalogItems';
 import { CatalogForm } from './CatalogForm';
 
@@ -44,7 +45,10 @@ export function CatalogSelect({ catalog, type, value, isOptional, onChange }: Ca
 
   return (
     <div className="field">
-      <label htmlFor={id}>{isOptional ? `${title} (opcional)` : title}</label>
+      <label htmlFor={id}>
+        <Icon name={CATALOG_ICONS[type]} />
+        {isOptional ? `${title} (opcional)` : title}
+      </label>
       <div className="field-row">
         <select id={id} value={value ?? ''} onChange={(event) => onChange(event.target.value || null)}>
           <option value="">{isOptional ? 'Nenhum' : 'Selecione'}</option>
@@ -60,6 +64,7 @@ export function CatalogSelect({ catalog, type, value, isOptional, onChange }: Ca
           onClick={() => setIsAdding(true)}
           aria-label={`Cadastrar ${noun}`}
         >
+          <Icon name="plus" />
           Cadastrar
         </button>
       </div>

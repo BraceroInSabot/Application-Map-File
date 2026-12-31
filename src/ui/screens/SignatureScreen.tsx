@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon';
 import { useState, type PointerEvent } from 'react';
 import { signaturePath } from '../../application/signatureSvg';
 import type { Point, Signature } from '../../domain/signature';
@@ -73,12 +74,15 @@ export function SignatureScreen({ title, onConfirm, onCancel }: SignatureScreenP
           disabled={strokes.length === 0}
           onClick={() => onConfirm(strokes)}
         >
+          <Icon name="check" />
           Confirmar
         </button>
         <button type="button" className="button-secondary" onClick={() => setStrokes([])}>
+          <Icon name="eraser" />
           Limpar
         </button>
         <button type="button" className="text-button" onClick={onCancel}>
+          <Icon name="close" />
           Cancelar
         </button>
       </footer>
