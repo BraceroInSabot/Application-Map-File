@@ -38,6 +38,12 @@ export function PdfScreen({ record, sheets }: PdfScreenProps) {
       setError('Não foi possível compartilhar. Baixe o PDF e envie o arquivo.');
     });
 
+  const save = (created: File) =>
+    download(created).catch((reason) => {
+      console.error(reason);
+      setError('Não foi possível salvar o PDF. Tente de novo.');
+    });
+
   return (
     <div className="screen">
       <ScreenHeader title="PDF da ficha" backHref={ROUTES.review} />
@@ -60,7 +66,7 @@ export function PdfScreen({ record, sheets }: PdfScreenProps) {
           </button>
         )}
         {file && (
-          <button type="button" className="button-secondary" onClick={() => download(file)}>
+          <button type="button" className="button-secondary" onClick={() => save(file)}>
             Baixar PDF
           </button>
         )}

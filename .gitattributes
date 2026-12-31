@@ -1,0 +1,2 @@
+# Run by bash: keep Unix line endings on every system.
+android/build.sh text eol=lf

@@ -19,26 +19,23 @@ T01.
 
 ### Critérios de aceite
 * Cenário 1: Instalar
-  * Dado que abri o app em um navegador compatível
-  * Quando sigo a instalação
+  * Dado que instalei o app
+  * Quando eu aceito instalar
   * Então o ícone aparece na tela inicial
 * Cenário 2: Sem internet
-  * Dado que já abri o app uma vez
+  * Dado que já instalei o app
   * Quando o uso em modo avião
   * Então cadastro, ficha, histórico e PDF funcionam
 * Cenário 3: Atualização
   * Dado que há uma versão nova
-  * Quando atualizo o app
+  * Quando instalo o app novamente
   * Então os dados salvos são mantidos
 
 ### Regras de negócio
-* A publicação usa HTTPS.
 * O app pede armazenamento persistente ao navegador.
-* No iPhone, o app orienta a instalar por "Adicionar à Tela de Início".
 
 ### Definition of Ready (DoR)
-* [ ] Hospedagem escolhida
-* [ ] Nome e ícone do app definidos
+* [x] Nome e ícone do app definidos (Ficheiro do Produtor)
 
 ### Definition of Done (DoD)
 * [ ] Código revisado via Pull Request
