@@ -12,7 +12,7 @@ Preenchedor.
 ### Caminho do usuário
 1. Toca em "Nova ficha".
 2. Confere produtor, propriedade, produção e operador.
-3. Informa as datas de início e de término e, se quiser, pragas/alvos.
+3. Informa as datas de início e de término, ativa ou desativa os campos "Unilateral - um lado acionado"/"Bilateral - dois lados acionados" e, se quiser, pragas/doenças/alvos.
 4. Toca em "Avançar" para os produtos.
 
 ### Telas

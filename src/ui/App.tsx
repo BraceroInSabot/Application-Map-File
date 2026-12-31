@@ -16,5 +16,5 @@ export function App({ catalog }: { catalog: Catalog }) {
   if (route === ROUTES.record || route === ROUTES.products) {
     return <RecordFlow catalog={catalog} route={route} draft={draft} onDraftChange={setDraft} />;
   }
-  return <HomeScreen onNewRecord={() => setDraft(null)} />;
+  return <HomeScreen hasDraft={draft !== null} onNewRecord={() => setDraft(null)} />;
 }

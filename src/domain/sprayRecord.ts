@@ -9,6 +9,9 @@ export type SprayRecordDraft = Record<CatalogType, string | null> & {
   startDate: string | null;
   endDate: string | null;
   targets: string | null;
+  /** Sprayer activation: one side and both sides. */
+  isOneSideActive: boolean;
+  isBothSidesActive: boolean;
 };
 
 export const EMPTY_DRAFT: SprayRecordDraft = {
@@ -19,6 +22,8 @@ export const EMPTY_DRAFT: SprayRecordDraft = {
   startDate: null,
   endDate: null,
   targets: null,
+  isOneSideActive: false,
+  isBothSidesActive: false,
 };
 
 /** The end date may equal the start date, but never precede it. */

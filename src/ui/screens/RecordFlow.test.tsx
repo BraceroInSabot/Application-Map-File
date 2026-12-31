@@ -80,13 +80,42 @@ describe('US-02 new record', () => {
 
   it('keeps what was typed after going to the products and back', async () => {
     await openNewRecord();
-    fill('Pragas / alvos (opcional)', 'Ácaro');
+    fill('Pragas / doenças / alvos (opcional)', 'Ácaro');
 
     fireEvent.click(screen.getByRole('button', { name: 'Avançar' }));
     await screen.findByRole('heading', { name: 'Produtos' });
     fireEvent.click(screen.getByRole('link', { name: 'Voltar' }));
 
     await screen.findByRole('heading', { name: 'Nova ficha' });
-    expect(field('Pragas / alvos (opcional)').value).toBe('Ácaro');
+    expect(field('Pragas / doenças / alvos (opcional)').value).toBe('Ácaro');
+  });
+
+  it('keeps dates, options and targets after leaving for the home screen', async () => {
+    await openNewRecord();
+    fill('Início', '2026-01-10');
+    fill('Término', '2026-01-12');
+    fill('Pragas / doenças / alvos (opcional)', 'Ácaro');
+    fireEvent.click(field('Unilateral - um lado acionado'));
+
+    fireEvent.click(screen.getByRole('link', { name: 'Voltar' }));
+    fireEvent.click(await screen.findByRole('link', { name: 'Continuar ficha' }));
+    await screen.findByRole('heading', { name: 'Nova ficha' });
+
+    expect(field('Início').value).toBe('2026-01-10');
+    expect(field('Término').value).toBe('2026-01-12');
+    expect(field('Pragas / doenças / alvos (opcional)').value).toBe('Ácaro');
+    expect(field('Unilateral - um lado acionado').checked).toBe(true);
+    expect(field('Bilateral - dois lados acionados').checked).toBe(false);
+  });
+
+  it('starts blank again with "Nova ficha"', async () => {
+    await openNewRecord();
+    fill('Início', '2026-01-10');
+    fireEvent.click(screen.getByRole('link', { name: 'Voltar' }));
+
+    fireEvent.click(await screen.findByRole('link', { name: 'Nova ficha' }));
+    await screen.findByRole('heading', { name: 'Nova ficha' });
+
+    await waitFor(() => expect(field('Início').value).toBe(''));
   });
 });

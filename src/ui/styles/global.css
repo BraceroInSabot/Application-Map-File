@@ -266,3 +266,13 @@ textarea:focus-visible {
   padding-inline: 0.75rem;
   font-size: 1rem;
 }
+
+.options {
+  padding: 0;
+  border: 0;
+}
+
+.options legend {
+  padding: 0;
+  font-weight: 600;
+}

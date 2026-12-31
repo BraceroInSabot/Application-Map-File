@@ -67,7 +67,7 @@ src/
 
 ### 5.1 Entities
 - **CatalogItem:** `type` (producer, property, crop, operator), `name`, `isDefault`.
-- **SprayRecord:** copies of the chosen names, start date, end date, targets (pests/diseases), status (`draft`, `finalized`), two optional signatures.
+- **SprayRecord:** copies of the chosen names, start date, end date, targets (pests/diseases), sprayer activation (one side, both sides), status (`draft`, `finalized`), two optional signatures.
 - **Application:** record id, commercial name, active ingredient, dosage, unit, date, number of tank loads, and optional field plots, area (ha) and prescription number.
 
 ### 5.2 Rules
@@ -83,7 +83,7 @@ src/
 - Backup is a JSON file with a format version. Import is all or nothing.
 
 ### 5.3 Fields excluded on purpose
-Do **not** add: sprayer activation type (one or two sides), sprayer model, tractor model, gear, spray volume, flow rate, speed, notes.
+Do **not** add: sprayer model, tractor model, gear, spray volume, flow rate, speed, notes.
 
 ---
 
@@ -159,3 +159,5 @@ These are proposals in the user stories, not confirmed decisions.
 - US-02 (new record and period): record header (T03) at `#/ficha`, prefilled from catalog defaults, with registration in place and period validation. "Avançar" leads to a placeholder for the products screen (US-03).
 - US-02 decision: the draft lives in memory only; saving it on the device is left to US-05. Dates use the native picker and are repeated as `dd/mm/yyyy`.
 - US-02 pending: T03 layout needs owner approval.
+- US-02 update (issue #3): added the "Unilateral" and "Bilateral" options as two independent toggles, so activation type is no longer an excluded field. Home shows "Continuar ficha" so a started record is not lost when leaving it.
+- Open: whether the two options are mutually exclusive, and whether activation appears in the PDF (US-08 still lists "acionamento" as left out).

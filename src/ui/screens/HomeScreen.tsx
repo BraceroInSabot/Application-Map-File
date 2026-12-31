@@ -2,7 +2,13 @@ import { EmptyHistory } from '../components/EmptyHistory';
 import { ROUTES } from '../routes';
 
 /** T01: history and entry points. */
-export function HomeScreen({ onNewRecord }: { onNewRecord: () => void }) {
+interface HomeScreenProps {
+  /** A record was started and can be resumed. */
+  hasDraft: boolean;
+  onNewRecord: () => void;
+}
+
+export function HomeScreen({ hasDraft, onNewRecord }: HomeScreenProps) {
   return (
     <div className="screen">
       <header className="screen-header">
@@ -14,7 +20,16 @@ export function HomeScreen({ onNewRecord }: { onNewRecord: () => void }) {
       </main>
 
       <footer className="screen-actions">
-        <a className="button-primary" href={ROUTES.record} onClick={onNewRecord}>
+        {hasDraft && (
+          <a className="button-primary" href={ROUTES.record}>
+            Continuar ficha
+          </a>
+        )}
+        <a
+          className={hasDraft ? 'button-secondary' : 'button-primary'}
+          href={ROUTES.record}
+          onClick={onNewRecord}
+        >
           Nova ficha
         </a>
         <a className="button-secondary" href={ROUTES.catalogs}>

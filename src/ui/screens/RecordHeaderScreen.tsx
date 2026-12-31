@@ -5,6 +5,11 @@ import { DateField } from '../components/DateField';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { ROUTES } from '../routes';
 
+const ACTIVATION_OPTIONS = [
+  { field: 'isOneSideActive', label: 'Unilateral - um lado acionado' },
+  { field: 'isBothSidesActive', label: 'Bilateral - dois lados acionados' },
+] as const;
+
 const INVALID_PERIOD_MESSAGE = 'O término não pode ser antes do início.';
 
 interface RecordHeaderScreenProps {
@@ -45,8 +50,21 @@ export function RecordHeaderScreen({ catalog, draft, onChange }: RecordHeaderScr
           error={periodError}
           onChange={(endDate) => onChange({ endDate })}
         />
+        <fieldset className="options">
+          <legend>Acionamento do pulverizador</legend>
+          {ACTIVATION_OPTIONS.map(({ field, label }) => (
+            <label key={field} className="checkbox">
+              <input
+                type="checkbox"
+                checked={draft[field]}
+                onChange={(event) => onChange({ [field]: event.target.checked })}
+              />
+              {label}
+            </label>
+          ))}
+        </fieldset>
         <div className="field">
-          <label htmlFor="targets">Pragas / alvos (opcional)</label>
+          <label htmlFor="targets">Pragas / doenças / alvos (opcional)</label>
           <textarea
             id="targets"
             rows={3}
