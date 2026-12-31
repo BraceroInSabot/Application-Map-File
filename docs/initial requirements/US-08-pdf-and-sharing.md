@@ -26,11 +26,11 @@ T06, T08.
 * Cenário 2: Campos fora do app
   * Dado que o PDF foi gerado
   * Quando o confiro
-  * Então ele não tem os campos excluídos da ficha em papel
+  * Então modelo do pulverizador, modelo do trator e marcha aparecem em branco, como na ficha em papel
 * Cenário 3: Opcionais vazios
   * Dado que nenhum produto tem receituário
   * Quando gero o PDF
-  * Então a coluna do receituário não aparece
+  * Então a coluna do receituário aparece em branco
 * Cenário 4: Compartilhamento indisponível
   * Dado que o navegador não compartilha arquivos
   * Quando abro a tela do PDF
@@ -38,12 +38,13 @@ T06, T08.
 
 ### Regras de negócio
 * Só fichas finalizadas geram PDF.
-* Ficam fora: acionamento, modelo do pulverizador, modelo do trator, marcha, volume de calda, vazão, velocidade e observações.
+* Todos os campos devem ser inclusos.
+* A ficha deve seguir o padrão proposto pelo cliente.
 * Nome do arquivo: ficha-propriedade-data de início (aaaa-mm-dd).
 
 ### Definition of Ready (DoR)
-* [ ] Layout do PDF aprovado com base na ficha em papel
-* [ ] US-05 concluída
+* [x] Layout do PDF aprovado com base na ficha em papel
+* [x] US-05 concluída
 
 ### Definition of Done (DoD)
 * [ ] Código revisado via Pull Request

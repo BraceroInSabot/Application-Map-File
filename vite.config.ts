@@ -13,6 +13,8 @@ export default defineConfig({
       registerType: 'prompt',
       injectRegister: 'auto',
       includeAssets: ['apple-touch-icon.png'],
+      // The PDF chunk (library and fonts) must be cached to work offline.
+      workbox: { maximumFileSizeToCacheInBytes: 4 * 1024 * 1024 },
       manifest: {
         name: APP_NAME,
         short_name: 'Fichas',

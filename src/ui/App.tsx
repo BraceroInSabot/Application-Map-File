@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Catalog } from '../application/catalog';
 import type { ProductSuggestions } from '../application/productSuggestions';
+import type { SheetExport } from '../application/sheetExport';
 import type { SprayRecords } from '../application/sprayRecords';
 import { useHashRoute } from './hooks/useHashRoute';
 import { ROUTES } from './routes';
@@ -13,9 +14,10 @@ interface AppProps {
   catalog: Catalog;
   products: ProductSuggestions;
   records: SprayRecords;
+  sheets: SheetExport;
 }
 
-export function App({ catalog, products, records }: AppProps) {
+export function App({ catalog, products, records, sheets }: AppProps) {
   const route = useHashRoute();
   const [session, setSession] = useState<RecordSession | null>(null);
   const [hasSaveFailed, setHasSaveFailed] = useState(false);
@@ -58,6 +60,7 @@ export function App({ catalog, products, records }: AppProps) {
         <RecordFlow
           catalog={catalog}
           products={products}
+          sheets={sheets}
           route={route}
           session={session}
           onSessionChange={changeSession}

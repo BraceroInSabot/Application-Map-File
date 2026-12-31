@@ -1,3 +1,4 @@
+import { fakeSheets } from '../../test-fakes';
 import { createSprayRecords } from '../../application/sprayRecords';
 import { createDexieSprayRecordRepository } from '../../infrastructure/dexieSprayRecordRepository';
 import 'fake-indexeddb/auto';
@@ -27,7 +28,7 @@ const fill = (label: string, value: string) => fireEvent.change(field(label), { 
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
 async function openProducts(period?: { start: string; end: string }) {
-  render(<App catalog={createCatalog(createDexieCatalogRepository(database))} products={products} records={createSprayRecords(createDexieSprayRecordRepository(database))} />);
+  render(<App catalog={createCatalog(createDexieCatalogRepository(database))} products={products} records={createSprayRecords(createDexieSprayRecordRepository(database))} sheets={fakeSheets()} />);
   fireEvent.click(screen.getByRole('link', { name: 'Nova ficha' }));
   await heading('Dados da ficha');
   if (period) {

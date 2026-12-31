@@ -1,0 +1,88 @@
+/* The paper form. One unit is one point of the A4 page, scaled to the frame. */
+.sheet-frame {
+  container-type: inline-size;
+  border: 1px solid var(--rule);
+}
+
+.sheet {
+  --pt: calc(100cqw / (var(--width) + 16));
+  padding: calc(8 * var(--pt));
+  color: #1a1a1a;
+  font-size: calc(8 * var(--pt));
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.sheet table {
+  width: 100%;
+  table-layout: fixed;
+  border-collapse: collapse;
+}
+
+.sheet th,
+.sheet td {
+  height: calc(17 * var(--pt));
+  padding: 0 calc(2 * var(--pt));
+  border: 1px solid #1a1a1a;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: middle;
+  white-space: pre-line;
+}
+
+.sheet .sheet-title th,
+.sheet .sheet-activation th {
+  background: #6a6a6a;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+.sheet .sheet-title th {
+  height: calc(20 * var(--pt));
+  background: #3c3c3c;
+  font-size: calc(12.5 * var(--pt));
+}
+
+.sheet .sheet-activation {
+  margin-top: calc(5 * var(--pt));
+}
+
+.sheet .sheet-products {
+  margin-top: calc(11 * var(--pt));
+}
+
+.sheet .sheet-products th {
+  height: calc(26 * var(--pt));
+  font-size: calc(7 * var(--pt));
+  text-align: center;
+}
+
+.sheet .sheet-products td {
+  height: calc(26 * var(--pt));
+}
+
+.sheet .sheet-products td:first-child {
+  text-align: center;
+  vertical-align: top;
+}
+
+.sheet-notes {
+  margin: calc(5 * var(--pt)) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sheet-signatures {
+  display: flex;
+  gap: calc(281 * var(--pt));
+  margin-top: calc(10 * var(--pt));
+  font-weight: 700;
+}
+
+.sheet-signatures p {
+  width: calc(205 * var(--pt));
+  height: calc(34 * var(--pt));
+  margin: 0;
+  border-bottom: 1px solid #1a1a1a;
+}

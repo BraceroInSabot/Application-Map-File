@@ -95,10 +95,13 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
       <footer className="screen-actions">
         {isFinalized ? (
           <>
+            <a className="button-primary" href={ROUTES.pdf}>
+              Gerar PDF
+            </a>
             <a className="button-secondary" href={ROUTES.record}>
               Editar ficha
             </a>
-            <a className="button-primary" href={ROUTES.home}>
+            <a className="text-button" href={ROUTES.home}>
               Ir para o início
             </a>
           </>

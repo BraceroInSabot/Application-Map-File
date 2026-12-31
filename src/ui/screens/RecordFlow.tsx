@@ -2,11 +2,13 @@ import { useEffect } from 'react';
 import type { Catalog } from '../../application/catalog';
 import { startSprayRecord } from '../../application/newSprayRecord';
 import type { ProductSuggestions } from '../../application/productSuggestions';
+import type { SheetExport } from '../../application/sheetExport';
 import { createRecordId } from '../../application/sprayRecords';
 import { MAX_APPLICATIONS, saveApplication } from '../../domain/application';
 import { EMPTY_DRAFT, type SprayRecord, type SprayRecordDraft } from '../../domain/sprayRecord';
 import { ROUTES } from '../routes';
 import type { RecordSession } from '../session';
+import { PdfScreen } from './PdfScreen';
 import { ProductFormScreen, toInput } from './ProductFormScreen';
 import { ProductsScreen } from './ProductsScreen';
 import { RecordHeaderScreen } from './RecordHeaderScreen';
@@ -15,12 +17,13 @@ import { ReviewScreen } from './ReviewScreen';
 interface RecordFlowProps {
   catalog: Catalog;
   products: ProductSuggestions;
+  sheets: SheetExport;
   route: string;
   session: RecordSession;
   onSessionChange: (update: (current: RecordSession) => RecordSession) => void;
 }
 
-export function RecordFlow({ catalog, products, route, session, onSessionChange }: RecordFlowProps) {
+export function RecordFlow({ catalog, products, sheets, route, session, onSessionChange }: RecordFlowProps) {
   const { record, unsavedProduct, focusFieldId } = session;
   const needsRecord = record === null;
 
@@ -90,7 +93,12 @@ export function RecordFlow({ catalog, products, route, session, onSessionChange 
     }
   }
 
-  if (route === ROUTES.review) {
+  // Only finalized records generate a PDF (US-08); a draft falls back to the review.
+  if (route === ROUTES.pdf && record.status === 'finalized') {
+    return <PdfScreen record={record} sheets={sheets} />;
+  }
+
+  if (route === ROUTES.review || route === ROUTES.pdf) {
     return (
       <ReviewScreen
         record={record}
