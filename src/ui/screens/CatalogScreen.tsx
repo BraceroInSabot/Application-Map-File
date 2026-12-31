@@ -4,7 +4,9 @@ import { CATALOG_TYPES, type CatalogItem, type CatalogType } from '../../domain/
 import { CATALOG_LABELS } from '../catalogLabels';
 import { CatalogForm } from '../components/CatalogForm';
 import { CatalogRow } from '../components/CatalogRow';
+import { ScreenHeader } from '../components/ScreenHeader';
 import { useCatalogItems } from '../hooks/useCatalogItems';
+import { ROUTES } from '../routes';
 
 /** T02: the values that repeat between records (US-01). */
 export function CatalogScreen({ catalog }: { catalog: Catalog }) {
@@ -12,12 +14,7 @@ export function CatalogScreen({ catalog }: { catalog: Catalog }) {
 
   return (
     <div className="screen">
-      <header className="screen-header">
-        <a className="back-link" href="#">
-          Voltar
-        </a>
-        <h1>Cadastros</h1>
-      </header>
+      <ScreenHeader title="Cadastros" backHref={ROUTES.home} />
 
       <nav className="type-picker" aria-label="Tipo de cadastro">
         {CATALOG_TYPES.map((option) => (

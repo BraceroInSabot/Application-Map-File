@@ -67,6 +67,7 @@ h1 {
 }
 
 button,
+.button-primary,
 .button-secondary {
   min-height: 3.25rem;
   border: 2px solid var(--leaf);
@@ -99,6 +100,7 @@ button:disabled {
   cursor: not-allowed;
 }
 
+a.button-primary,
 a.button-secondary {
   display: grid;
   place-items: center;
@@ -106,7 +108,9 @@ a.button-secondary {
 }
 
 a:focus-visible,
-input:focus-visible {
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
   outline: 3px solid var(--ink);
   outline-offset: 2px;
 }
@@ -188,7 +192,10 @@ input:focus-visible {
   gap: 0.75rem;
 }
 
-.catalog-form input:not([type='checkbox']) {
+.catalog-form input:not([type='checkbox']),
+.field input,
+.field select,
+.field textarea {
   min-height: 3.25rem;
   padding-inline: 0.75rem;
   border: 2px solid var(--rule);
@@ -197,7 +204,8 @@ input:focus-visible {
   font-size: 1.125rem;
 }
 
-.catalog-form input[aria-invalid='true'] {
+.catalog-form input[aria-invalid='true'],
+.field input[aria-invalid='true'] {
   border-color: var(--danger);
 }
 
@@ -216,5 +224,55 @@ input:focus-visible {
 
 .form-error {
   color: var(--danger);
+  font-weight: 600;
+}
+
+.fields {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.field label {
+  font-weight: 600;
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-width: 0;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.field textarea {
+  padding-block: 0.5rem;
+  resize: vertical;
+}
+
+.field-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 0.5rem;
+}
+
+.field-row button {
+  padding-inline: 0.75rem;
+  font-size: 1rem;
+}
+
+.options {
+  padding: 0;
+  border: 0;
+}
+
+.options legend {
+  padding: 0;
   font-weight: 600;
 }
