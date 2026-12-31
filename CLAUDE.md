@@ -156,3 +156,6 @@ These are proposals in the user stories, not confirmed decisions.
 - Commands: `npm install`, `npm run dev`, `npm test`, `npm run build`, `npm run preview`.
 - US-01 (catalog values): domain rules, use cases, Dexie repository (database version 1, `catalogItems`) and the catalog screen (T02), reached through `#/cadastros`. Added `dexie` and `fake-indexeddb`.
 - US-01 pending: the "saved record keeps the name" part of scenario 4 needs records (US-02); the T02 layout still needs owner approval.
+- US-02 (new record and period): record header (T03) at `#/ficha`, prefilled from catalog defaults, with registration in place and period validation. "Avançar" leads to a placeholder for the products screen (US-03).
+- US-02 decision: the draft lives in memory only; saving it on the device is left to US-05. Dates use the native picker and are repeated as `dd/mm/yyyy`.
+- US-02 pending: T03 layout needs owner approval.

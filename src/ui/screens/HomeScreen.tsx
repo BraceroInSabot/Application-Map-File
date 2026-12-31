@@ -1,7 +1,8 @@
 import { EmptyHistory } from '../components/EmptyHistory';
+import { ROUTES } from '../routes';
 
-/** T01: history and entry points. New records are enabled by US-02. */
-export function HomeScreen() {
+/** T01: history and entry points. */
+export function HomeScreen({ onNewRecord }: { onNewRecord: () => void }) {
   return (
     <div className="screen">
       <header className="screen-header">
@@ -13,11 +14,10 @@ export function HomeScreen() {
       </main>
 
       <footer className="screen-actions">
-        <p id="actions-hint">Novas fichas ainda não estão disponíveis.</p>
-        <button type="button" className="button-primary" disabled aria-describedby="actions-hint">
+        <a className="button-primary" href={ROUTES.record} onClick={onNewRecord}>
           Nova ficha
-        </button>
-        <a className="button-secondary" href="#/cadastros">
+        </a>
+        <a className="button-secondary" href={ROUTES.catalogs}>
           Cadastros
         </a>
       </footer>

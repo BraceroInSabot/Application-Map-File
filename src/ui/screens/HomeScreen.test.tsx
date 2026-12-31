@@ -4,20 +4,20 @@ import { HomeScreen } from './HomeScreen';
 
 describe('HomeScreen', () => {
   it('tells the user there are no records yet', () => {
-    render(<HomeScreen />);
+    render(<HomeScreen onNewRecord={() => {}} />);
 
     expect(screen.getByRole('heading', { level: 1, name: 'Fichas de pulverização' })).toBeInTheDocument();
     expect(screen.getByText('Nenhuma ficha registrada.')).toBeInTheDocument();
   });
 
-  it('keeps "Nova ficha" disabled until its story is built', () => {
-    render(<HomeScreen />);
+  it('links to a new record', () => {
+    render(<HomeScreen onNewRecord={() => {}} />);
 
-    expect(screen.getByRole('button', { name: 'Nova ficha' })).toBeDisabled();
+    expect(screen.getByRole('link', { name: 'Nova ficha' })).toHaveAttribute('href', '#/ficha');
   });
 
   it('links to the catalogs', () => {
-    render(<HomeScreen />);
+    render(<HomeScreen onNewRecord={() => {}} />);
 
     expect(screen.getByRole('link', { name: 'Cadastros' })).toHaveAttribute('href', '#/cadastros');
   });
