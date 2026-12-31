@@ -81,6 +81,13 @@
   font-weight: 700;
 }
 
+.sheet-signatures img {
+  display: block;
+  width: 100%;
+  height: calc(24 * var(--pt));
+  object-fit: contain;
+}
+
 .sheet-signatures p {
   width: calc(205 * var(--pt));
   height: calc(34 * var(--pt));

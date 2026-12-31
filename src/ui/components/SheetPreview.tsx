@@ -7,7 +7,6 @@ import {
   SHEET_NOTES,
   SHEET_TITLE,
   SHEET_WIDTH,
-  SIGNATURE_TITLES,
   TARGETS_TITLE,
   type Sheet,
 } from '../../application/sheet';
@@ -98,8 +97,11 @@ export function SheetPreview({ sheet }: { sheet: Sheet }) {
         </ul>
 
         <div className="sheet-signatures">
-          {SIGNATURE_TITLES.map((title) => (
-            <p key={title}>{title}</p>
+          {sheet.signatures.map(({ title, svg }) => (
+            <p key={title}>
+              {title}
+              {svg && <img src={`data:image/svg+xml,${encodeURIComponent(svg)}`} alt={`Assinatura: ${title}`} />}
+            </p>
           ))}
         </div>
       </article>

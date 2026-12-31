@@ -1,6 +1,8 @@
 import { MAX_APPLICATIONS, type Application } from '../domain/application';
 import { formatDate } from '../domain/formatDate';
+import { SIGNATURE_ROLES, type SignatureRole } from '../domain/signature';
 import type { SprayRecord } from '../domain/sprayRecord';
+import { signatureSvg } from './signatureSvg';
 
 /**
  * The client's paper form, as data. The PDF and its on-screen preview are both
@@ -41,7 +43,10 @@ export const SHEET_NOTES = [
   'Para adubos foliares, registrar o elemento químico/composição conforme orientação técnica',
 ];
 
-export const SIGNATURE_TITLES = ['Responsável pela aplicação', 'Responsável técnico / conferência'];
+export const SIGNATURE_TITLES: Record<SignatureRole, string> = {
+  applicator: 'Responsável pela aplicação',
+  technician: 'Responsável técnico / conferência',
+};
 
 export interface Sheet {
   /** Rows of label/value pairs: three pairs per row. */
@@ -50,6 +55,8 @@ export interface Sheet {
   targets: string;
   /** Always `MAX_APPLICATIONS` rows, one cell per column. */
   rows: string[][];
+  /** A signature without a drawing is printed as a blank line. */
+  signatures: { title: string; svg: string | null }[];
 }
 
 const formatValue = (value: string | number | null) =>
@@ -105,6 +112,10 @@ export function buildSheet(record: SprayRecord): Sheet {
     rows: Array.from({ length: MAX_APPLICATIONS }, (_, index) => {
       const item = record.applications[index];
       return [String(index + 1), ...(item ? toCells(item) : blankRow)];
+    }),
+    signatures: SIGNATURE_ROLES.map((role) => {
+      const signature = record.signatures?.[role];
+      return { title: SIGNATURE_TITLES[role], svg: signature ? signatureSvg(signature) : null };
     }),
   };
 }

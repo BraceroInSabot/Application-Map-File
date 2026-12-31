@@ -1,3 +1,4 @@
+import type { Signatures } from './signature';
 import type { Application } from './application';
 import type { CatalogType } from './catalogItem';
 
@@ -21,6 +22,8 @@ export type RecordStatus = 'draft' | 'finalized';
 export type SprayRecord = SprayRecordDraft & {
   id: string;
   status: RecordStatus;
+  /** Absent in records saved before signatures existed. */
+  signatures?: Signatures;
 };
 
 export const EMPTY_DRAFT: SprayRecordDraft = {

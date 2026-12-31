@@ -175,3 +175,6 @@ These are proposals in the user stories, not confirmed decisions.
 - US-08: added `pdfmake` and `@types/pdfmake`. Montserrat Regular and Bold (OFL, subset to Latin characters) are bundled in `src/infrastructure/pdf/fonts/`. The PDF code is loaded on demand and precached for offline use.
 - US-08 pending: sharing must be tested by hand on Android and iOS (needs HTTPS). Drawn signatures come with US-06.
 - US-08 change (owner request): the values in the products table are centred, in the PDF and in the preview.
+- US-06 (signatures, issue #9): the review screen offers the two optional signatures; T07 (`#/ficha/assinatura/{role}`) draws, clears, confirms or cancels. A signature is stored as its strokes in the record and drawn as SVG on the review, the preview and the PDF. No database version change: older records simply have no `signatures`.
+- US-06 rules: signing does not change the status, in a draft or a finalized record. Any data change removes both signatures; "Editar ficha" on a signed record asks first. This closes the US-05 pending item.
+- US-06 pending: no sketch of T07 is in the repository, so its layout needs the owner's review, and drawing with a finger must be tried on a real phone.

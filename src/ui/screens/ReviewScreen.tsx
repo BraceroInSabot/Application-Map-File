@@ -1,11 +1,14 @@
 import { useState } from 'react';
+import { SIGNATURE_TITLES } from '../../application/sheet';
 import { findOutOfPeriod, findPendencies } from '../../domain/finalization';
+import { hasSignatures, SIGNATURE_ROLES } from '../../domain/signature';
 import type { SprayRecord } from '../../domain/sprayRecord';
 import { ProductDetails } from '../components/ProductDetails';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { SignatureImage } from '../components/SignatureImage';
 import { periodMessage } from '../periodMessage';
 import { ACTIVATION_OPTIONS, formatPeriod, PENDENCIES, STATUS_LABELS } from '../recordLabels';
-import { ROUTES } from '../routes';
+import { ROUTES, signatureRoute } from '../routes';
 
 interface ReviewScreenProps {
   record: SprayRecord;
@@ -13,9 +16,11 @@ interface ReviewScreenProps {
   onFix: (fieldId: string | null) => void;
 }
 
-/** T06: summary, pending items and finalization (US-05). */
+/** T06: summary, pending items, finalization (US-05) and signatures (US-06). */
 export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
   const [hasTried, setHasTried] = useState(false);
+  const [isConfirmingEdit, setIsConfirmingEdit] = useState(false);
+  const isSigned = hasSignatures(record.signatures);
   const pendencies = findPendencies(record);
   const outOfPeriod = findOutOfPeriod(record);
   const isFinalized = record.status === 'finalized';
@@ -37,7 +42,13 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
 
       <main className="screen-content fields">
         <p role="status">Situação: {STATUS_LABELS[record.status]}</p>
-        {isFinalized && <p>Se alterar algum dado, a ficha volta a ser rascunho.</p>}
+        {isFinalized && !isSigned && <p>Se alterar algum dado, a ficha volta a ser rascunho.</p>}
+        {isSigned && (
+          <p>
+            Se alterar algum dado, {isFinalized ? 'a ficha volta a ser rascunho e ' : ''}as
+            assinaturas são removidas.
+          </p>
+        )}
 
         {hasTried && pendencies.length > 0 && (
           <div className="pendencies" role="alert">
@@ -90,6 +101,27 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
             ))}
           </ul>
         </section>
+
+        <section className="fields">
+          <h2>Assinaturas (opcionais)</h2>
+          {SIGNATURE_ROLES.map((role) => {
+            const signature = record.signatures?.[role];
+            const title = SIGNATURE_TITLES[role];
+            return (
+              <div key={role} className="signature">
+                <h3>{title}</h3>
+                {signature ? (
+                  <SignatureImage signature={signature} label={`Assinatura: ${title}`} />
+                ) : (
+                  <p>Sem assinatura.</p>
+                )}
+                <a className="button-secondary" href={signatureRoute(role)} aria-label={`${signature ? 'Assinar de novo' : 'Assinar'}: ${title}`}>
+                  {signature ? 'Assinar de novo' : 'Assinar'}
+                </a>
+              </div>
+            );
+          })}
+        </section>
       </main>
 
       <footer className="screen-actions">
@@ -98,9 +130,27 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
             <a className="button-primary" href={ROUTES.pdf}>
               Gerar PDF
             </a>
-            <a className="button-secondary" href={ROUTES.record}>
-              Editar ficha
-            </a>
+            {!isSigned && (
+              <a className="button-secondary" href={ROUTES.record}>
+                Editar ficha
+              </a>
+            )}
+            {isSigned && !isConfirmingEdit && (
+              <button type="button" className="button-secondary" onClick={() => setIsConfirmingEdit(true)}>
+                Editar ficha
+              </button>
+            )}
+            {isSigned && isConfirmingEdit && (
+              <div className="fields" role="alert">
+                <p>Ao alterar os dados, as assinaturas são removidas.</p>
+                <a className="button-danger" href={ROUTES.record}>
+                  Continuar e editar
+                </a>
+                <button type="button" className="button-secondary" onClick={() => setIsConfirmingEdit(false)}>
+                  Manter assinaturas
+                </button>
+              </div>
+            )}
             <a className="text-button" href={ROUTES.home}>
               Ir para o início
             </a>
