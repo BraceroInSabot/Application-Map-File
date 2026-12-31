@@ -10,9 +10,15 @@ describe('HomeScreen', () => {
     expect(screen.getByText('Nenhuma ficha registrada.')).toBeInTheDocument();
   });
 
-  it.each(['Nova ficha', 'Cadastros'])('keeps "%s" disabled until its story is built', (name) => {
+  it('keeps "Nova ficha" disabled until its story is built', () => {
     render(<HomeScreen />);
 
-    expect(screen.getByRole('button', { name })).toBeDisabled();
+    expect(screen.getByRole('button', { name: 'Nova ficha' })).toBeDisabled();
+  });
+
+  it('links to the catalogs', () => {
+    render(<HomeScreen />);
+
+    expect(screen.getByRole('link', { name: 'Cadastros' })).toHaveAttribute('href', '#/cadastros');
   });
 });
