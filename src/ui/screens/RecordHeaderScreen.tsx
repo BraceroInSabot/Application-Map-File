@@ -1,30 +1,38 @@
+import { useEffect } from 'react';
 import type { Catalog } from '../../application/catalog';
 import { isPeriodValid, type SprayRecordDraft } from '../../domain/sprayRecord';
 import { CatalogSelect } from '../components/CatalogSelect';
 import { DateField } from '../components/DateField';
 import { ScreenHeader } from '../components/ScreenHeader';
+import { ACTIVATION_OPTIONS } from '../recordLabels';
 import { ROUTES } from '../routes';
-
-const ACTIVATION_OPTIONS = [
-  { field: 'isOneSideActive', label: 'Unilateral - um lado acionado' },
-  { field: 'isBothSidesActive', label: 'Bilateral - dois lados acionados' },
-] as const;
 
 const INVALID_PERIOD_MESSAGE = 'O término não pode ser antes do início.';
 
 interface RecordHeaderScreenProps {
   catalog: Catalog;
   draft: SprayRecordDraft;
+  focusFieldId: string | null;
+  onFocused: () => void;
   onChange: (changes: Partial<SprayRecordDraft>) => void;
 }
 
 /** T03: header of a record (US-02). */
-export function RecordHeaderScreen({ catalog, draft, onChange }: RecordHeaderScreenProps) {
+export function RecordHeaderScreen(props: RecordHeaderScreenProps) {
+  const { catalog, draft, focusFieldId, onFocused, onChange } = props;
+
+  // Takes the user to the field named by a pendency of the review.
+  useEffect(() => {
+    if (!focusFieldId) return;
+    document.getElementById(focusFieldId)?.focus();
+    onFocused();
+  }, [focusFieldId, onFocused]);
+
   const periodError = isPeriodValid(draft) ? undefined : INVALID_PERIOD_MESSAGE;
 
   return (
     <div className="screen">
-      <ScreenHeader title="Nova ficha" backHref={ROUTES.home} />
+      <ScreenHeader title="Dados da ficha" backHref={ROUTES.home} />
 
       <main className="screen-content fields">
         {(['producer', 'property', 'crop', 'operator'] as const).map((type) => (

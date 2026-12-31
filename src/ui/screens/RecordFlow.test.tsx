@@ -1,3 +1,5 @@
+import { createSprayRecords } from '../../application/sprayRecords';
+import { createDexieSprayRecordRepository } from '../../infrastructure/dexieSprayRecordRepository';
 import 'fake-indexeddb/auto';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -22,9 +24,9 @@ beforeEach(() => {
 afterEach(() => database.delete());
 
 async function openNewRecord() {
-  render(<App catalog={catalog} products={products} />);
+  render(<App catalog={catalog} products={products} records={createSprayRecords(createDexieSprayRecordRepository(database))} />);
   fireEvent.click(screen.getByRole('link', { name: 'Nova ficha' }));
-  await screen.findByRole('heading', { name: 'Nova ficha' });
+  await screen.findByRole('heading', { name: 'Dados da ficha' });
 }
 
 const field = (label: string) => screen.getByLabelText<HTMLInputElement>(label);
@@ -90,7 +92,7 @@ describe('US-02 new record', () => {
     await screen.findByRole('heading', { name: 'Produtos' });
     fireEvent.click(screen.getByRole('link', { name: 'Voltar' }));
 
-    await screen.findByRole('heading', { name: 'Nova ficha' });
+    await screen.findByRole('heading', { name: 'Dados da ficha' });
     expect(field('Pragas / doenças / alvos (opcional)').value).toBe('Ácaro');
   });
 
@@ -102,8 +104,8 @@ describe('US-02 new record', () => {
     fireEvent.click(field('Unilateral - um lado acionado'));
 
     fireEvent.click(screen.getByRole('link', { name: 'Voltar' }));
-    fireEvent.click(await screen.findByRole('link', { name: 'Continuar ficha' }));
-    await screen.findByRole('heading', { name: 'Nova ficha' });
+    fireEvent.click(await screen.findByRole('link', { name: /Rascunho/ }));
+    await screen.findByRole('heading', { name: 'Dados da ficha' });
 
     expect(field('Início').value).toBe('2026-01-10');
     expect(field('Término').value).toBe('2026-01-12');
@@ -118,7 +120,7 @@ describe('US-02 new record', () => {
     fireEvent.click(screen.getByRole('link', { name: 'Voltar' }));
 
     fireEvent.click(await screen.findByRole('link', { name: 'Nova ficha' }));
-    await screen.findByRole('heading', { name: 'Nova ficha' });
+    await screen.findByRole('heading', { name: 'Dados da ficha' });
 
     await waitFor(() => expect(field('Início').value).toBe(''));
   });

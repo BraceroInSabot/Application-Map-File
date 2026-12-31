@@ -1,3 +1,5 @@
+import { createSprayRecords } from '../../application/sprayRecords';
+import { createDexieSprayRecordRepository } from '../../infrastructure/dexieSprayRecordRepository';
 import 'fake-indexeddb/auto';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
@@ -25,9 +27,9 @@ const fill = (label: string, value: string) => fireEvent.change(field(label), { 
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
 async function openProducts(period?: { start: string; end: string }) {
-  render(<App catalog={createCatalog(createDexieCatalogRepository(database))} products={products} />);
+  render(<App catalog={createCatalog(createDexieCatalogRepository(database))} products={products} records={createSprayRecords(createDexieSprayRecordRepository(database))} />);
   fireEvent.click(screen.getByRole('link', { name: 'Nova ficha' }));
-  await heading('Nova ficha');
+  await heading('Dados da ficha');
   if (period) {
     fill('Início', period.start);
     fill('Término', period.end);
@@ -120,7 +122,7 @@ describe('US-03 applied products', () => {
 
     window.history.back();
 
-    await heading('Nova ficha');
+    await heading('Dados da ficha');
   });
 
   it('refuses an application date outside the record period', async () => {
@@ -140,7 +142,7 @@ describe('US-03 applied products', () => {
     await openProducts();
     await addProduct('Produto A');
     fireEvent.click(screen.getByRole('link', { name: 'Voltar' }));
-    await heading('Nova ficha');
+    await heading('Dados da ficha');
     fill('Início', '2026-02-01');
 
     click('Avançar');

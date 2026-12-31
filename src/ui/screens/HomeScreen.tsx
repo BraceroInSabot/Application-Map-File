@@ -1,14 +1,30 @@
+import { useEffect, useState } from 'react';
+import type { SavedRecord, SprayRecords } from '../../application/sprayRecords';
 import { EmptyHistory } from '../components/EmptyHistory';
+import { formatPeriod, STATUS_LABELS } from '../recordLabels';
 import { ROUTES } from '../routes';
 
-/** T01: history and entry points. */
 interface HomeScreenProps {
-  /** A record was started and can be resumed. */
-  hasDraft: boolean;
+  records: SprayRecords;
   onNewRecord: () => void;
+  onOpen: (saved: SavedRecord) => void;
 }
 
-export function HomeScreen({ hasDraft, onNewRecord }: HomeScreenProps) {
+/** T01: history and entry points. */
+export function HomeScreen({ records, onNewRecord, onOpen }: HomeScreenProps) {
+  const [history, setHistory] = useState<SavedRecord[] | null>(null);
+  const [hasFailed, setHasFailed] = useState(false);
+
+  useEffect(() => {
+    records
+      .list()
+      .then(setHistory)
+      .catch((error) => {
+        console.error(error);
+        setHasFailed(true);
+      });
+  }, [records]);
+
   return (
     <div className="screen">
       <header className="screen-header">
@@ -16,20 +32,35 @@ export function HomeScreen({ hasDraft, onNewRecord }: HomeScreenProps) {
       </header>
 
       <main className="screen-content">
-        <EmptyHistory />
+        {hasFailed && (
+          <p className="form-error" role="alert">
+            Não foi possível ler as fichas. Feche e abra o app.
+          </p>
+        )}
+        {history?.length === 0 && <EmptyHistory />}
+        <ul className="catalog-list">
+          {history?.map((saved) => {
+            const { record } = saved;
+            return (
+              <li key={record.id} className="catalog-row">
+                <a
+                  className="record-link"
+                  href={record.status === 'finalized' ? ROUTES.review : ROUTES.record}
+                  onClick={() => onOpen(saved)}
+                >
+                  <strong>{record.property ?? 'Sem propriedade'}</strong>
+                  <span>{record.producer ?? 'Sem produtor'}</span>
+                  <span>{formatPeriod(record)}</span>
+                  <span className="default-mark">{STATUS_LABELS[record.status]}</span>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
       </main>
 
       <footer className="screen-actions">
-        {hasDraft && (
-          <a className="button-primary" href={ROUTES.record}>
-            Continuar ficha
-          </a>
-        )}
-        <a
-          className={hasDraft ? 'button-secondary' : 'button-primary'}
-          href={ROUTES.record}
-          onClick={onNewRecord}
-        >
+        <a className="button-primary" href={ROUTES.record} onClick={onNewRecord}>
           Nova ficha
         </a>
         <a className="button-secondary" href={ROUTES.catalogs}>

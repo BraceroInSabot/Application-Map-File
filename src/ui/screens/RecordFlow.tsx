@@ -2,24 +2,15 @@ import { useEffect } from 'react';
 import type { Catalog } from '../../application/catalog';
 import { startSprayRecord } from '../../application/newSprayRecord';
 import type { ProductSuggestions } from '../../application/productSuggestions';
-import {
-  MAX_APPLICATIONS,
-  saveApplication,
-  type ApplicationInput,
-} from '../../domain/application';
-import { EMPTY_DRAFT, type SprayRecordDraft } from '../../domain/sprayRecord';
+import { createRecordId } from '../../application/sprayRecords';
+import { MAX_APPLICATIONS, saveApplication } from '../../domain/application';
+import { EMPTY_DRAFT, type SprayRecord, type SprayRecordDraft } from '../../domain/sprayRecord';
 import { ROUTES } from '../routes';
+import type { RecordSession } from '../session';
 import { ProductFormScreen, toInput } from './ProductFormScreen';
 import { ProductsScreen } from './ProductsScreen';
 import { RecordHeaderScreen } from './RecordHeaderScreen';
-
-export interface RecordSession {
-  draft: SprayRecordDraft | null;
-  /** A product being typed, kept so that going back does not erase it. */
-  unsavedProduct: { route: string; input: ApplicationInput } | null;
-}
-
-export const EMPTY_SESSION: RecordSession = { draft: null, unsavedProduct: null };
+import { ReviewScreen } from './ReviewScreen';
 
 interface RecordFlowProps {
   catalog: Catalog;
@@ -30,11 +21,11 @@ interface RecordFlowProps {
 }
 
 export function RecordFlow({ catalog, products, route, session, onSessionChange }: RecordFlowProps) {
-  const { draft, unsavedProduct } = session;
-  const needsDraft = draft === null;
+  const { record, unsavedProduct, focusFieldId } = session;
+  const needsRecord = record === null;
 
   useEffect(() => {
-    if (!needsDraft) return;
+    if (!needsRecord) return;
     let isStale = false;
     startSprayRecord(catalog)
       .catch((error) => {
@@ -42,29 +33,38 @@ export function RecordFlow({ catalog, products, route, session, onSessionChange 
         console.error(error);
         return EMPTY_DRAFT;
       })
-      .then((created) => {
-        if (!isStale) onSessionChange((current) => ({ ...current, draft: current.draft ?? created }));
+      .then((draft) => {
+        if (isStale) return;
+        const created: SprayRecord = { ...draft, id: createRecordId(), status: 'draft' };
+        onSessionChange((current) => ({ ...current, record: current.record ?? created }));
       });
     return () => {
       isStale = true;
     };
-  }, [catalog, needsDraft, onSessionChange]);
+  }, [catalog, needsRecord, onSessionChange]);
 
-  if (!draft) return null;
+  if (!record) return null;
 
-  const changeDraft = (changes: Partial<SprayRecordDraft>) =>
-    onSessionChange((current) => ({ ...current, draft: { ...(current.draft ?? draft), ...changes } }));
+  const update = (changes: Partial<RecordSession>) =>
+    onSessionChange((current) => ({ ...current, ...changes, isDirty: true }));
+
+  // Changing the data of a finalized record returns it to draft.
+  const changeRecord = (changes: Partial<SprayRecordDraft>) =>
+    onSessionChange((current) => ({
+      ...current,
+      isDirty: true,
+      record: { ...(current.record ?? record), ...changes, status: 'draft' },
+    }));
 
   // The form is opened from the list, so returning there also drops it from the history.
   const goToProducts = () => window.history.back();
 
   if (route.startsWith(`${ROUTES.products}/`)) {
-    const edited = draft.applications.find((item) => route === `${ROUTES.products}/${item.id}`);
-    const canAdd = route === ROUTES.newProduct && draft.applications.length < MAX_APPLICATIONS;
+    const edited = record.applications.find((item) => route === `${ROUTES.products}/${item.id}`);
+    const canAdd = route === ROUTES.newProduct && record.applications.length < MAX_APPLICATIONS;
 
     if (edited || canAdd) {
       const input = unsavedProduct?.route === route ? unsavedProduct.input : toInput(edited);
-      const discardInput = () => onSessionChange((current) => ({ ...current, unsavedProduct: null }));
 
       return (
         <ProductFormScreen
@@ -72,17 +72,17 @@ export function RecordFlow({ catalog, products, route, session, onSessionChange 
           products={products}
           title={edited ? 'Editar produto' : 'Novo produto'}
           input={input}
-          period={draft}
-          onChange={(changed) =>
-            onSessionChange((current) => ({ ...current, unsavedProduct: { route, input: changed } }))
-          }
+          period={record}
+          onChange={(changed) => update({ unsavedProduct: { route, input: changed } })}
           onSave={(application) => {
-            changeDraft({ applications: saveApplication(draft.applications, application, edited?.id) });
-            discardInput();
+            changeRecord({
+              applications: saveApplication(record.applications, application, edited?.id),
+            });
+            update({ unsavedProduct: null });
             goToProducts();
           }}
           onCancel={() => {
-            discardInput();
+            update({ unsavedProduct: null });
             goToProducts();
           }}
         />
@@ -90,17 +90,35 @@ export function RecordFlow({ catalog, products, route, session, onSessionChange 
     }
   }
 
+  if (route === ROUTES.review) {
+    return (
+      <ReviewScreen
+        record={record}
+        onFinalize={() => update({ record: { ...record, status: 'finalized' } })}
+        onFix={(fieldId) => onSessionChange((current) => ({ ...current, focusFieldId: fieldId }))}
+      />
+    );
+  }
+
   if (route.startsWith(ROUTES.products)) {
     return (
       <ProductsScreen
-        applications={draft.applications}
-        period={draft}
+        applications={record.applications}
+        period={record}
         onRemove={(id) =>
-          changeDraft({ applications: draft.applications.filter((item) => item.id !== id) })
+          changeRecord({ applications: record.applications.filter((item) => item.id !== id) })
         }
       />
     );
   }
 
-  return <RecordHeaderScreen catalog={catalog} draft={draft} onChange={changeDraft} />;
+  return (
+    <RecordHeaderScreen
+      catalog={catalog}
+      draft={record}
+      focusFieldId={focusFieldId}
+      onFocused={() => onSessionChange((current) => ({ ...current, focusFieldId: null }))}
+      onChange={changeRecord}
+    />
+  );
 }
