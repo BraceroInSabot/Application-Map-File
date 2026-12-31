@@ -154,3 +154,5 @@ These are proposals in the user stories, not confirmed decisions.
 - App name "Ficha de Pulverização" and the icons in `public/` are placeholders.
 - A new app version activates only after the app is closed (`registerType: 'prompt'`).
 - Commands: `npm install`, `npm run dev`, `npm test`, `npm run build`, `npm run preview`.
+- US-01 (catalog values): domain rules, use cases, Dexie repository (database version 1, `catalogItems`) and the catalog screen (T02), reached through `#/cadastros`. Added `dexie` and `fake-indexeddb`.
+- US-01 pending: the "saved record keeps the name" part of scenario 4 needs records (US-02); the T02 layout still needs owner approval.
