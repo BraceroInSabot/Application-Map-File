@@ -32,9 +32,10 @@ T05.
   * Então o valor volta a ser nulo
 
 ### Regras de negócio
-* Os opcionais são talhões, área (ha) e nº do receituário, por produto aplicado.
+* Os opcionais são talhões, área (ha), volume de calda, vazão, velocidade, nº do receituário e observações por produto aplicado.
 * Campo opcional vazio é salvo como nulo.
 * Área, quando informada, deve ser maior que zero.
+* Sempre presentes no resultado final da ficha, sendo eles nulo ou informados.
 
 ### Definition of Ready (DoR)
 * [ ] US-03 concluída

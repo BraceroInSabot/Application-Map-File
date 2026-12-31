@@ -14,6 +14,13 @@ const product: Omit<Application, 'id'> = {
   unit: 'L',
   date: '2026-01-10',
   tankLoads: 2,
+  plots: null,
+  areaHectares: null,
+  sprayVolume: null,
+  flowRate: null,
+  speed: null,
+  prescriptionNumber: null,
+  notes: null,
 };
 
 describe('parsePositiveNumber', () => {
@@ -39,6 +46,7 @@ describe('validateApplication', () => {
       unit: '',
       date: '',
       tankLoads: '',
+      optional: {},
     }, { startDate: null, endDate: null });
 
     expect(result.valid === false && Object.keys(result.errors)).toHaveLength(6);
@@ -47,7 +55,7 @@ describe('validateApplication', () => {
 
 describe('application date', () => {
   const period = { startDate: '2026-01-10', endDate: '2026-01-20' };
-  const input = { ...product, dosage: '1', tankLoads: '2' };
+  const input = { ...product, dosage: '1', tankLoads: '2', optional: {} };
 
   it.each([
     ['2026-01-09', false],
@@ -66,5 +74,32 @@ describe('saveApplication', () => {
 
     expect(saveApplication(list, product)).toHaveLength(MAX_APPLICATIONS);
     expect(saveApplication(list, { ...product, dosage: 3 }, 1)[0]?.dosage).toBe(3);
+  });
+});
+
+describe('optional fields', () => {
+  const input = { ...product, dosage: '1', tankLoads: '2' };
+  const period = { startDate: null, endDate: null };
+  const validate = (optional: Record<string, string>) =>
+    validateApplication({ ...input, optional }, period);
+
+  it('saves what was not filled in as null', () => {
+    const result = validate({ plots: '  ' });
+
+    expect(result.valid && result.application).toMatchObject({
+      plots: null,
+      areaHectares: null,
+      sprayVolume: null,
+      flowRate: null,
+      speed: null,
+      prescriptionNumber: null,
+      notes: null,
+    });
+  });
+
+  it.each(['0', '-2', 'abc'])('refuses the area "%s"', (areaHectares) => {
+    const result = validate({ areaHectares });
+
+    expect(result.valid === false && result.errors.areaHectares).toBe('notPositive');
   });
 });
