@@ -1,4 +1,4 @@
-import { fakeSheets } from '../../test-fakes';
+import { fakeBackup, fakeSheets } from '../../test-fakes';
 import { createSprayRecords } from '../../application/sprayRecords';
 import { createDexieSprayRecordRepository } from '../../infrastructure/dexieSprayRecordRepository';
 import 'fake-indexeddb/auto';
@@ -25,7 +25,7 @@ beforeEach(() => {
 afterEach(() => database.delete());
 
 async function openNewRecord() {
-  render(<App catalog={catalog} products={products} records={createSprayRecords(createDexieSprayRecordRepository(database))} sheets={fakeSheets()} />);
+  render(<App catalog={catalog} products={products} records={createSprayRecords(createDexieSprayRecordRepository(database))} sheets={fakeSheets()} backup={fakeBackup(database)} />);
   fireEvent.click(screen.getByRole('link', { name: 'Nova ficha' }));
   await screen.findByRole('heading', { name: 'Dados da ficha' });
 }

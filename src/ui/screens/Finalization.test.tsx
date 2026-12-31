@@ -9,7 +9,7 @@ import { createDexieCatalogRepository } from '../../infrastructure/dexieCatalogR
 import { createDexieKnownProductRepository } from '../../infrastructure/dexieKnownProductRepository';
 import { createDexieSprayRecordRepository } from '../../infrastructure/dexieSprayRecordRepository';
 import { App } from '../App';
-import { fakeSheets } from '../../test-fakes';
+import { fakeBackup, fakeSheets } from '../../test-fakes';
 
 let database: AppDatabase;
 let records: SprayRecords;
@@ -39,7 +39,7 @@ function openApp() {
       catalog={createCatalog(createDexieCatalogRepository(database))}
       products={createProductSuggestions(createDexieKnownProductRepository(database))}
       records={records}
-      sheets={fakeSheets()}
+      sheets={fakeSheets()} backup={fakeBackup(database)}
     />,
   );
 }

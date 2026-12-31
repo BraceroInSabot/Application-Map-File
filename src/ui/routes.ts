@@ -1,6 +1,7 @@
 export const ROUTES = {
   home: '#',
   catalogs: '#/cadastros',
+  backup: '#/backup',
   record: '#/ficha',
   review: '#/ficha/revisao',
   pdf: '#/ficha/pdf',

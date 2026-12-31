@@ -9,9 +9,9 @@ const saved = (id: string, property: string, startDate: string | null): SavedRec
   unsavedProduct: null,
 });
 
-function renderHome(rows: SavedRecord[] = []) {
+function renderHome(rows: SavedRecord[] = [], isDue = false) {
   const records = createSprayRecords({ list: async () => [...rows], save: async () => {} });
-  render(<HomeScreen records={records} onNewRecord={() => {}} onOpen={() => {}} />);
+  render(<HomeScreen records={records} backup={{ isDue: async () => isDue }} onNewRecord={() => {}} onOpen={() => {}} />);
 }
 
 describe('HomeScreen', () => {
@@ -28,6 +28,12 @@ describe('HomeScreen', () => {
     const names = screen.getAllByRole('listitem').map((item) => item.querySelector('strong')?.textContent);
 
     expect(names).toEqual(['Sem data', 'Recente', 'Antiga']);
+  });
+
+  it('reminds the user when a backup is due', async () => {
+    renderHome([], true);
+
+    expect(await screen.findByRole('link', { name: 'Fazer cópia agora' })).toHaveAttribute('href', '#/backup');
   });
 
   it.each([

@@ -403,6 +403,24 @@ h3 {
   font-size: 1rem;
 }
 
+.file-button {
+  position: relative;
+  display: grid;
+  place-items: center;
+}
+
+.file-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.file-button:focus-within {
+  outline: 3px solid var(--leaf);
+  outline-offset: 2px;
+}
+
 .signature {
   display: grid;
   gap: 0.5rem;

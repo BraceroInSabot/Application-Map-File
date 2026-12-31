@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
+import type { BackupService } from '../application/backupService';
 import type { Catalog } from '../application/catalog';
 import type { ProductSuggestions } from '../application/productSuggestions';
 import type { SheetExport } from '../application/sheetExport';
 import type { SprayRecords } from '../application/sprayRecords';
 import { useHashRoute } from './hooks/useHashRoute';
 import { ROUTES } from './routes';
+import { BackupScreen } from './screens/BackupScreen';
 import { CatalogScreen } from './screens/CatalogScreen';
 import { HomeScreen } from './screens/HomeScreen';
 import { RecordFlow } from './screens/RecordFlow';
@@ -15,9 +17,10 @@ interface AppProps {
   products: ProductSuggestions;
   records: SprayRecords;
   sheets: SheetExport;
+  backup: BackupService;
 }
 
-export function App({ catalog, products, records, sheets }: AppProps) {
+export function App({ catalog, products, records, sheets, backup }: AppProps) {
   const route = useHashRoute();
   const [session, setSession] = useState<RecordSession | null>(null);
   const [hasSaveFailed, setHasSaveFailed] = useState(false);
@@ -49,6 +52,9 @@ export function App({ catalog, products, records, sheets }: AppProps) {
   }, [hasNothingToShow]);
 
   if (route === ROUTES.catalogs) return <CatalogScreen catalog={catalog} />;
+  if (route === ROUTES.backup) {
+    return <BackupScreen backup={backup} onRestored={() => setSession(null)} />;
+  }
   if (isRecordRoute && session) {
     return (
       <>
@@ -71,6 +77,7 @@ export function App({ catalog, products, records, sheets }: AppProps) {
   return (
     <HomeScreen
       records={records}
+      backup={backup}
       onNewRecord={() => setSession(newSession)}
       onOpen={(saved) => setSession(openSession(saved))}
     />

@@ -34,12 +34,14 @@ T01, T09.
 
 ### Regras de negócio
 * O arquivo é JSON e informa a versão do formato.
+* Toda inicialização do sistema, ele deve verificar a versão do json atual com o json modelo. Caso esteja desatualizado, ele deve atualizar, adicionando ou alterando novas chaves. Não deve ser possível apagá-las.
 * A importação é completa ou não acontece.
+* As opções do usuário para fazer a exportação (Backup) são, principalmente, WhatsApp e GoogleDrive. Também deve fornecer opção para salvar localmente (cópia local na pasta de downloads)
 * O app lembra o usuário de fazer backup após 30 dias sem exportar (prazo proposto).
 
 ### Definition of Ready (DoR)
-* [ ] Premissa 3 confirmada
-* [ ] Formato do arquivo definido
+* [x] Premissa 3 confirmada
+* [x] Formato do arquivo definido
 
 ### Definition of Done (DoD)
 * [ ] Código revisado via Pull Request
