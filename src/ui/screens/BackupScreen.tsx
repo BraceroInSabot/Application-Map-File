@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon';
 import { useEffect, useState, type ChangeEvent } from 'react';
 import type { Backup } from '../../application/backupFile';
 import type { BackupFiles, BackupService } from '../../application/backupService';
@@ -105,11 +106,13 @@ export function BackupScreen({ backup, onRestored }: BackupScreenProps) {
           <p>Cadastros, fichas e assinaturas vão em um único arquivo.</p>
           {shareable && (
             <button type="button" className="button-primary" onClick={() => share(shareable)}>
+              <Icon name="share" />
               Enviar por WhatsApp ou Google Drive
             </button>
           )}
           {files && (
             <button type="button" className="button-secondary" onClick={() => save(files.file)}>
+              <Icon name="download" />
               Salvar no aparelho
             </button>
           )}
@@ -122,6 +125,7 @@ export function BackupScreen({ backup, onRestored }: BackupScreenProps) {
           <h2>Importar</h2>
           <p>Restaura um arquivo de cópia de segurança.</p>
           <label className="button-secondary file-button">
+            <Icon name="upload" />
             Escolher arquivo
             <input type="file" accept=".json,.txt,application/json,text/plain" onChange={choose} />
           </label>
@@ -135,9 +139,11 @@ export function BackupScreen({ backup, onRestored }: BackupScreenProps) {
               </p>
               <p>Importar apaga todos os dados deste aparelho e coloca os do arquivo.</p>
               <button type="button" className="button-danger" onClick={() => restore(chosen)}>
+                <Icon name="upload" />
                 Substituir dados
               </button>
               <button type="button" className="button-secondary" onClick={() => setChosen(null)}>
+                <Icon name="close" />
                 Cancelar
               </button>
             </div>

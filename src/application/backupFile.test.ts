@@ -42,6 +42,7 @@ describe('backup file', () => {
   });
 
   it.each([
+    ['an empty file', ''],
     ['text that is not JSON', 'abc'],
     ['another JSON', '{"name":"x"}'],
     ['a truncated file', file.slice(0, file.length / 2)],

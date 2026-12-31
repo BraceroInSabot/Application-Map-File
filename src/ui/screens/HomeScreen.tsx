@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon';
 import { useEffect, useState } from 'react';
 import type { BackupService } from '../../application/backupService';
 import type { SavedRecord, SprayRecords } from '../../application/sprayRecords';
@@ -49,6 +50,7 @@ export function HomeScreen({ records, backup, onNewRecord, onOpen }: HomeScreenP
           <div className="warning" role="status">
             <p>Faz mais de 30 dias sem cópia de segurança.</p>
             <a className="text-button" href={ROUTES.backup}>
+              <Icon name="backup" />
               Fazer cópia agora
             </a>
           </div>
@@ -58,16 +60,25 @@ export function HomeScreen({ records, backup, onNewRecord, onOpen }: HomeScreenP
           {history?.map((saved) => {
             const { record } = saved;
             return (
-              <li key={record.id} className="catalog-row">
+              <li key={record.id} className="catalog-row record-card">
                 <a
                   className="record-link"
                   href={record.status === 'finalized' ? ROUTES.review : ROUTES.record}
                   onClick={() => onOpen(saved)}
                 >
                   <strong>{record.property ?? 'Sem propriedade'}</strong>
-                  <span>{record.producer ?? 'Sem produtor'}</span>
-                  <span>{formatPeriod(record)}</span>
-                  <span className="default-mark">{STATUS_LABELS[record.status]}</span>
+                  <span>
+                    <Icon name="user" />
+                    {record.producer ?? 'Sem produtor'}
+                  </span>
+                  <span>
+                    <Icon name="calendar" />
+                    {formatPeriod(record)}
+                  </span>
+                  <span className={`status status-${record.status}`}>
+                    <Icon name={record.status === 'finalized' ? 'check' : 'edit'} />
+                    {STATUS_LABELS[record.status]}
+                  </span>
                 </a>
               </li>
             );
@@ -77,14 +88,19 @@ export function HomeScreen({ records, backup, onNewRecord, onOpen }: HomeScreenP
 
       <footer className="screen-actions">
         <a className="button-primary" href={ROUTES.record} onClick={onNewRecord}>
+          <Icon name="plus" />
           Nova ficha
         </a>
-        <a className="button-secondary" href={ROUTES.catalogs}>
-          Cadastros
-        </a>
-        <a className="text-button" href={ROUTES.backup}>
-          Cópia de segurança
-        </a>
+        <nav className="menu" aria-label="Menu">
+          <a className="button-secondary menu-tile" href={ROUTES.catalogs}>
+            <Icon name="list" />
+            Cadastros
+          </a>
+          <a className="button-secondary menu-tile" href={ROUTES.backup}>
+            <Icon name="backup" />
+            Cópia de segurança
+          </a>
+        </nav>
       </footer>
     </div>
   );

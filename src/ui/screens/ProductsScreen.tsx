@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon';
 import { useState } from 'react';
 import { MAX_APPLICATIONS, type Application } from '../../domain/application';
 import { isWithinPeriod, type Period } from '../../domain/sprayRecord';
@@ -59,9 +60,11 @@ export function ProductsScreen({ applications, period, onRemove }: ProductsScree
                         setShowsLimit(false);
                       }}
                     >
+                      <Icon name="trash" />
                       Confirmar remoção
                     </button>
                     <button type="button" className="button-secondary" onClick={() => setRemovingId(null)}>
+                      <Icon name="close" />
                       Manter
                     </button>
                   </div>
@@ -73,6 +76,7 @@ export function ProductsScreen({ applications, period, onRemove }: ProductsScree
                     href={productRoute(item.id)}
                     aria-label={`Editar ${item.commercialName}`}
                   >
+                    <Icon name="edit" />
                     Editar
                   </a>
                   <button
@@ -81,6 +85,7 @@ export function ProductsScreen({ applications, period, onRemove }: ProductsScree
                     onClick={() => setRemovingId(item.id)}
                     aria-label={`Remover ${item.commercialName}`}
                   >
+                    <Icon name="trash" />
                     Remover
                   </button>
                 </div>
@@ -97,9 +102,11 @@ export function ProductsScreen({ applications, period, onRemove }: ProductsScree
           </p>
         )}
         <button type="button" className="button-primary" onClick={add}>
+          <Icon name="plus" />
           Adicionar produto
         </button>
         <a className="button-secondary" href={ROUTES.review}>
+          <Icon name="review" />
           Revisar ficha
         </a>
       </footer>

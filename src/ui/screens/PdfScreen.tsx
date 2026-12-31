@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon';
 import { useEffect, useState } from 'react';
 import { buildSheet } from '../../application/sheet';
 import type { SheetExport } from '../../application/sheetExport';
@@ -62,11 +63,13 @@ export function PdfScreen({ record, sheets }: PdfScreenProps) {
       <footer className="screen-actions">
         {file && sheets.canShare(file) && (
           <button type="button" className="button-primary" onClick={() => share(file)}>
+            <Icon name="share" />
             Compartilhar
           </button>
         )}
         {file && (
           <button type="button" className="button-secondary" onClick={() => save(file)}>
+            <Icon name="download" />
             Baixar PDF
           </button>
         )}

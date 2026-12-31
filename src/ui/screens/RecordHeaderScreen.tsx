@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon';
 import { useEffect } from 'react';
 import type { Catalog } from '../../application/catalog';
 import { isPeriodValid, type SprayRecordDraft } from '../../domain/sprayRecord';
@@ -59,7 +60,10 @@ export function RecordHeaderScreen(props: RecordHeaderScreenProps) {
           onChange={(endDate) => onChange({ endDate })}
         />
         <fieldset className="options">
-          <legend>Acionamento do pulverizador</legend>
+          <legend>
+            <Icon name="spray" />
+            Acionamento do pulverizador
+          </legend>
           {ACTIVATION_OPTIONS.map(({ field, label }) => (
             <label key={field} className="checkbox">
               <input
@@ -72,7 +76,10 @@ export function RecordHeaderScreen(props: RecordHeaderScreenProps) {
           ))}
         </fieldset>
         <div className="field">
-          <label htmlFor="targets">Pragas / doenças / alvos (opcional)</label>
+          <label htmlFor="targets">
+            <Icon name="bug" />
+            Pragas / doenças / alvos (opcional)
+          </label>
           <textarea
             id="targets"
             rows={3}
@@ -92,6 +99,7 @@ export function RecordHeaderScreen(props: RecordHeaderScreenProps) {
           }}
         >
           Avançar
+          <Icon name="next" />
         </button>
       </footer>
     </div>

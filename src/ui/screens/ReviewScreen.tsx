@@ -1,3 +1,4 @@
+import { Icon } from '../components/Icon';
 import { useState } from 'react';
 import { SIGNATURE_TITLES } from '../../application/sheet';
 import { findOutOfPeriod, findPendencies } from '../../domain/finalization';
@@ -27,14 +28,14 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
   const activation = ACTIVATION_OPTIONS.filter(({ field }) => record[field]).map(({ label }) => label);
 
   const summary = [
-    ['Produtor', record.producer ?? 'Não informado'],
-    ['Propriedade', record.property ?? 'Não informada'],
-    ['Produção', record.crop ?? 'Não informada'],
-    ['Operador', record.operator ?? 'Não informado'],
-    ['Período', formatPeriod(record)],
-    ['Acionamento', activation.join(', ') || 'Não informado'],
-    ['Pragas / doenças / alvos', record.targets ?? 'Não informado'],
-  ];
+    ['user', 'Produtor', record.producer ?? 'Não informado'],
+    ['pin', 'Propriedade', record.property ?? 'Não informada'],
+    ['leaf', 'Produção', record.crop ?? 'Não informada'],
+    ['operator', 'Operador', record.operator ?? 'Não informado'],
+    ['calendar', 'Período', formatPeriod(record)],
+    ['spray', 'Acionamento', activation.join(', ') || 'Não informado'],
+    ['bug', 'Pragas / doenças / alvos', record.targets ?? 'Não informado'],
+  ] as const;
 
   return (
     <div className="screen">
@@ -52,7 +53,10 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
 
         {hasTried && pendencies.length > 0 && (
           <div className="pendencies" role="alert">
-            <h2>Falta preencher</h2>
+            <h2>
+              <Icon name="alert" />
+              Falta preencher
+            </h2>
             <ul>
               {pendencies.map((pendency) => {
                 const { message, route, fieldId } = PENDENCIES[pendency];
@@ -70,7 +74,10 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
 
         {outOfPeriod.length > 0 && (
           <div className="warning">
-            <h2>Atenção</h2>
+            <h2>
+              <Icon name="alert" />
+              Atenção
+            </h2>
             <ul>
               {outOfPeriod.map((item) => (
                 <li key={item.id}>
@@ -81,10 +88,13 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
           </div>
         )}
 
-        <dl className="summary">
-          {summary.map(([term, value]) => (
+        <dl className="summary card">
+          {summary.map(([icon, term, value]) => (
             <div key={term}>
-              <dt>{term}</dt>
+              <dt>
+                <Icon name={icon} />
+                {term}
+              </dt>
               <dd>{value}</dd>
             </div>
           ))}
@@ -116,6 +126,7 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
                   <p>Sem assinatura.</p>
                 )}
                 <a className="button-secondary" href={signatureRoute(role)} aria-label={`${signature ? 'Assinar de novo' : 'Assinar'}: ${title}`}>
+                  <Icon name="pen" />
                   {signature ? 'Assinar de novo' : 'Assinar'}
                 </a>
               </div>
@@ -128,15 +139,18 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
         {isFinalized ? (
           <>
             <a className="button-primary" href={ROUTES.pdf}>
+              <Icon name="file" />
               Gerar PDF
             </a>
             {!isSigned && (
               <a className="button-secondary" href={ROUTES.record}>
+                <Icon name="edit" />
                 Editar ficha
               </a>
             )}
             {isSigned && !isConfirmingEdit && (
               <button type="button" className="button-secondary" onClick={() => setIsConfirmingEdit(true)}>
+                <Icon name="edit" />
                 Editar ficha
               </button>
             )}
@@ -144,14 +158,17 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
               <div className="fields" role="alert">
                 <p>Ao alterar os dados, as assinaturas são removidas.</p>
                 <a className="button-danger" href={ROUTES.record}>
+                  <Icon name="edit" />
                   Continuar e editar
                 </a>
                 <button type="button" className="button-secondary" onClick={() => setIsConfirmingEdit(false)}>
+                  <Icon name="close" />
                   Manter assinaturas
                 </button>
               </div>
             )}
             <a className="text-button" href={ROUTES.home}>
+              <Icon name="home" />
               Ir para o início
             </a>
           </>
@@ -164,6 +181,7 @@ export function ReviewScreen({ record, onFinalize, onFix }: ReviewScreenProps) {
               if (pendencies.length === 0) onFinalize();
             }}
           >
+            <Icon name="check" />
             Finalizar
           </button>
         )}
