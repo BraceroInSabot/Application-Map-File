@@ -1,13 +1,16 @@
 import Dexie, { type EntityTable } from 'dexie';
+import type { KnownProduct } from '../application/productSuggestions';
 import type { CatalogItem } from '../domain/catalogItem';
 
 export type AppDatabase = Dexie & {
   catalogItems: EntityTable<CatalogItem, 'id'>;
+  knownProducts: EntityTable<KnownProduct & { key: string }, 'key'>;
 };
 
 export function createDatabase(name = 'ficha-de-pulverizacao'): AppDatabase {
   const database = new Dexie(name) as AppDatabase;
   // Never edit a released version: add a new one with its migration.
   database.version(1).stores({ catalogItems: '++id, type' });
+  database.version(2).stores({ knownProducts: 'key' });
   return database;
 }

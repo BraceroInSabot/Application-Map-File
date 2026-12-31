@@ -161,3 +161,6 @@ These are proposals in the user stories, not confirmed decisions.
 - US-02 pending: T03 layout needs owner approval.
 - US-02 update (issue #3): added the "Unilateral" and "Bilateral" options as two independent toggles, so activation type is no longer an excluded field. Home shows "Continuar ficha" so a started record is not lost when leaving it.
 - Open: whether the two options are mutually exclusive, and whether activation appears in the PDF (US-08 still lists "acionamento" as left out).
+- US-03 (applied products): product list (T04) and product form (T05) with required-field validation, the 10-product limit, editing, removal and suggestions of earlier products (name and ingredient only). Database version 2 adds `knownProducts`.
+- US-03 decisions: units L, mL, kg and g are provisional and no dosage basis is stored (open point 4). A dot followed by three digits is rejected so "1.000" is not read as 1.
+- US-03 pending: T04/T05 layouts and the unit/basis definition need owner approval. Products stay in memory with the draft until US-05.

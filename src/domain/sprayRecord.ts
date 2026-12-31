@@ -1,3 +1,4 @@
+import type { Application } from './application';
 import type { CatalogType } from './catalogItem';
 
 /**
@@ -12,6 +13,7 @@ export type SprayRecordDraft = Record<CatalogType, string | null> & {
   /** Sprayer activation: one side and both sides. */
   isOneSideActive: boolean;
   isBothSidesActive: boolean;
+  applications: Application[];
 };
 
 export const EMPTY_DRAFT: SprayRecordDraft = {
@@ -24,6 +26,7 @@ export const EMPTY_DRAFT: SprayRecordDraft = {
   targets: null,
   isOneSideActive: false,
   isBothSidesActive: false,
+  applications: [],
 };
 
 /** The end date may equal the start date, but never precede it. */

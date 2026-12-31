@@ -2,23 +2,27 @@ import 'fake-indexeddb/auto';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { createCatalog, type Catalog } from '../../application/catalog';
+import { createProductSuggestions, type ProductSuggestions } from '../../application/productSuggestions';
 import { createDatabase, type AppDatabase } from '../../infrastructure/database';
+import { createDexieKnownProductRepository } from '../../infrastructure/dexieKnownProductRepository';
 import { createDexieCatalogRepository } from '../../infrastructure/dexieCatalogRepository';
 import { App } from '../App';
 
 let database: AppDatabase;
 let catalog: Catalog;
+let products: ProductSuggestions;
 
 beforeEach(() => {
   window.location.hash = '';
   database = createDatabase('record-flow-test');
   catalog = createCatalog(createDexieCatalogRepository(database));
+  products = createProductSuggestions(createDexieKnownProductRepository(database));
 });
 
 afterEach(() => database.delete());
 
 async function openNewRecord() {
-  render(<App catalog={catalog} />);
+  render(<App catalog={catalog} products={products} />);
   fireEvent.click(screen.getByRole('link', { name: 'Nova ficha' }));
   await screen.findByRole('heading', { name: 'Nova ficha' });
 }
