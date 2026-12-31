@@ -1,5 +1,9 @@
-import type { KnownProductRepository } from '../application/productSuggestions';
+import type { KnownProduct, KnownProductRepository } from '../application/productSuggestions';
 import type { AppDatabase } from './database';
+
+/** Products are keyed by name, so the latest active ingredient typed for one wins. */
+export const knownProductKey = ({ commercialName }: KnownProduct) =>
+  commercialName.toLocaleLowerCase('pt-BR');
 
 export function createDexieKnownProductRepository(database: AppDatabase): KnownProductRepository {
   return {
@@ -9,9 +13,7 @@ export function createDexieKnownProductRepository(database: AppDatabase): KnownP
     },
 
     async remember(product) {
-      // Keyed by name, so the latest active ingredient typed for it wins.
-      const key = product.commercialName.toLocaleLowerCase('pt-BR');
-      await database.knownProducts.put({ ...product, key });
+      await database.knownProducts.put({ ...product, key: knownProductKey(product) });
     },
   };
 }

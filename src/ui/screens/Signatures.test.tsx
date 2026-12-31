@@ -9,7 +9,7 @@ import { createDatabase, type AppDatabase } from '../../infrastructure/database'
 import { createDexieCatalogRepository } from '../../infrastructure/dexieCatalogRepository';
 import { createDexieKnownProductRepository } from '../../infrastructure/dexieKnownProductRepository';
 import { createDexieSprayRecordRepository } from '../../infrastructure/dexieSprayRecordRepository';
-import { fakeSheets } from '../../test-fakes';
+import { fakeBackup, fakeSheets } from '../../test-fakes';
 import { sampleRecord } from '../../test-records';
 import { App } from '../App';
 
@@ -36,7 +36,7 @@ async function openReview() {
       catalog={createCatalog(createDexieCatalogRepository(database))}
       products={createProductSuggestions(createDexieKnownProductRepository(database))}
       records={records}
-      sheets={fakeSheets()}
+      sheets={fakeSheets()} backup={fakeBackup(database)}
     />,
   );
   fireEvent.click(await screen.findByRole('link', { name: /Rascunho/ }));

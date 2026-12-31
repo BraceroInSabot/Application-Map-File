@@ -105,11 +105,11 @@ These are proposals in the user stories, not confirmed decisions.
 
 1. Confirmed (US-05): editing a finalized record returns it to draft and removes its signatures.
 2. Duplicating a record copies header and applications, but not dates or signatures.
-3. Importing a backup replaces all data on the device, after confirmation.
+3. Confirmed (US-09): importing a backup replaces all data on the device, after confirmation.
 4. Dosage units are L, mL, kg and g. The dosage basis (per tank, per hectare or per spray volume) is undefined.
 5. Confirmed (US-05): a product only accepts an application date inside the record period. If the period changes afterwards, the review warns and finalizing is still allowed.
 6. Confirmed: optional fields belong to each application, not to the whole record.
-7. The app reminds the user to back up after 30 days without an export.
+7. Implemented (US-09): the app reminds the user to back up after 30 days without an export (period still marked as proposed).
 
 ---
 
@@ -178,3 +178,7 @@ These are proposals in the user stories, not confirmed decisions.
 - US-06 (signatures, issue #9): the review screen offers the two optional signatures; T07 (`#/ficha/assinatura/{role}`) draws, clears, confirms or cancels. A signature is stored as its strokes in the record and drawn as SVG on the review, the preview and the PDF. No database version change: older records simply have no `signatures`.
 - US-06 rules: signing does not change the status, in a draft or a finalized record. Any data change removes both signatures; "Editar ficha" on a signed record asks first. This closes the US-05 pending item.
 - US-06 pending: no sketch of T07 is in the repository, so its layout needs the owner's review, and drawing with a finger must be tried on a real phone.
+- US-09 (backup, issue #10 as updated): T09 (`#/backup`), reached from the home screen, exports catalogs, records, signatures and known products to one JSON file, shared through the system share sheet or saved to downloads. Import validates the whole file, asks for confirmation and replaces all data in one transaction. Database version 4 adds `deviceState`.
+- US-09 data model rule: `src/application/dataModel.ts` holds `DATA_VERSION` and the model. At startup, and on import, older data gets the missing keys and keeps every existing one. **Any change to stored keys must update the model and raise `DATA_VERSION`; never delete a key.**
+- US-09 decisions: browsers cannot target WhatsApp or Google Drive directly, so one button opens the share sheet. Where `.json` cannot be shared (Chrome on Android), a `.json.txt` copy is sent; import accepts both. The 30 days count from the last export, or from the first use if there was none.
+- US-09 pending: sharing and picking the file must be tested by hand on Android and iOS (needs HTTPS).

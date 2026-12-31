@@ -16,4 +16,17 @@ describe('database migration', () => {
     expect(await database.knownProducts.count()).toBe(0);
     await database.delete();
   });
+
+  it('keeps the version 3 records when upgrading', async () => {
+    const old = new Dexie('migration-v3-test');
+    old.version(3).stores({ catalogItems: '++id, type', knownProducts: 'key', sprayRecords: 'id' });
+    await old.table('sprayRecords').add({ id: 'a', record: { id: 'a', status: 'draft' } });
+    old.close();
+
+    const database = createDatabase('migration-v3-test');
+
+    expect(await database.sprayRecords.count()).toBe(1);
+    expect(await database.deviceState.count()).toBe(0);
+    await database.delete();
+  });
 });

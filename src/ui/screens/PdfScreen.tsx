@@ -4,21 +4,12 @@ import type { SheetExport } from '../../application/sheetExport';
 import type { SprayRecord } from '../../domain/sprayRecord';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { SheetPreview } from '../components/SheetPreview';
+import { download } from '../download';
 import { ROUTES } from '../routes';
 
 interface PdfScreenProps {
   record: SprayRecord;
   sheets: SheetExport;
-}
-
-function download(file: File) {
-  const url = URL.createObjectURL(file);
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = file.name;
-  link.click();
-  // Some browsers start reading the file only after the click returns.
-  setTimeout(() => URL.revokeObjectURL(url), 30_000);
 }
 
 /** T08: preview, download and share (US-08). */
