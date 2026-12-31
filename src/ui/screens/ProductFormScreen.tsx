@@ -13,8 +13,10 @@ import {
   type ApplicationInput,
   type DosageUnit,
 } from '../../domain/application';
+import { OPTIONAL_FIELDS, type OptionalInput } from '../../domain/optionalFields';
 import type { Period } from '../../domain/sprayRecord';
 import { DateField } from '../components/DateField';
+import { OptionalFields } from '../components/OptionalFields';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { TextField } from '../components/TextField';
 import { formatNumber } from '../formatNumber';
@@ -29,7 +31,13 @@ const MESSAGES = {
 export function toInput(application?: Application): ApplicationInput {
   if (!application) return EMPTY_APPLICATION_INPUT;
   const { commercialName, activeIngredient, dosage, unit, date, tankLoads } = application;
+  const optional: OptionalInput = {};
+  for (const field of OPTIONAL_FIELDS) {
+    const value = application[field];
+    if (value !== null) optional[field] = typeof value === 'number' ? formatNumber(value) : value;
+  }
   return {
+    optional,
     commercialName,
     activeIngredient,
     dosage: formatNumber(dosage),
@@ -62,7 +70,7 @@ export function ProductFormScreen(props: ProductFormScreenProps) {
     products.list().then(setKnown).catch(console.error);
   }, [products]);
 
-  function set(field: keyof ApplicationInput, value: string) {
+  function set(field: Exclude<keyof ApplicationInput, 'optional'>, value: string) {
     onChange({ ...input, [field]: value });
     setErrors((current) => ({ ...current, [field]: undefined }));
   }
@@ -78,7 +86,7 @@ export function ProductFormScreen(props: ProductFormScreenProps) {
     onSave(result.application);
   }
 
-  const message = (field: keyof ApplicationInput) => {
+  const message = (field: keyof ApplicationErrors) => {
     const problem = errors[field];
     if (!problem) return undefined;
     return problem === 'outsidePeriod' ? periodMessage(period) : MESSAGES[problem];
@@ -173,6 +181,14 @@ export function ProductFormScreen(props: ProductFormScreenProps) {
           value={input.tankLoads}
           error={message('tankLoads')}
           onChange={(value) => set('tankLoads', value)}
+        />
+        <OptionalFields
+          values={input.optional}
+          areaError={message('areaHectares')}
+          onChange={(optional) => {
+            onChange({ ...input, optional });
+            setErrors((current) => ({ ...current, areaHectares: undefined }));
+          }}
         />
         <button type="submit" className="button-primary">
           Salvar produto

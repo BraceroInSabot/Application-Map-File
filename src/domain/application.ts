@@ -1,3 +1,4 @@
+import type { OptionalInput, OptionalValues } from './optionalFields';
 import { isWithinPeriod, type Period } from './sprayRecord';
 
 /** A product applied in a record (US-03). */
@@ -8,7 +9,7 @@ export const DOSAGE_UNITS = ['L', 'mL', 'kg', 'g'] as const;
 
 export type DosageUnit = (typeof DOSAGE_UNITS)[number];
 
-export interface Application {
+export interface Application extends OptionalValues {
   id: number;
   commercialName: string;
   activeIngredient: string;
@@ -27,6 +28,7 @@ export interface ApplicationInput {
   unit: DosageUnit | '';
   date: string;
   tankLoads: string;
+  optional: OptionalInput;
 }
 
 export const EMPTY_APPLICATION_INPUT: ApplicationInput = {
@@ -36,9 +38,15 @@ export const EMPTY_APPLICATION_INPUT: ApplicationInput = {
   unit: '',
   date: '',
   tankLoads: '',
+  optional: {},
 };
 
-export type ApplicationErrors = Partial<Record<keyof ApplicationInput, 'required' | 'notPositive' | 'outsidePeriod'>>;
+export type ApplicationErrors = Partial<
+  Record<
+    Exclude<keyof ApplicationInput, 'optional'> | 'areaHectares',
+    'required' | 'notPositive' | 'outsidePeriod'
+  >
+>;
 
 export type ApplicationResult =
   | { valid: true; application: Omit<Application, 'id'> }
@@ -55,6 +63,19 @@ export function parsePositiveNumber(text: string): number | null {
   return value > 0 ? value : null;
 }
 
+function readOptional(input: OptionalInput): OptionalValues {
+  const text = (value?: string) => value?.trim() || null;
+  return {
+    plots: text(input.plots),
+    areaHectares: parsePositiveNumber(input.areaHectares ?? ''),
+    sprayVolume: text(input.sprayVolume),
+    flowRate: text(input.flowRate),
+    speed: text(input.speed),
+    prescriptionNumber: text(input.prescriptionNumber),
+    notes: text(input.notes),
+  };
+}
+
 export function validateApplication(input: ApplicationInput, period: Period): ApplicationResult {
   const commercialName = input.commercialName.trim();
   const activeIngredient = input.activeIngredient.trim();
@@ -62,11 +83,22 @@ export function validateApplication(input: ApplicationInput, period: Period): Ap
   const tankLoads = parsePositiveNumber(input.tankLoads);
   const { unit, date } = input;
   const isDateAllowed = isWithinPeriod(date, period);
+  const optional = readOptional(input.optional);
+  // Area may be left empty, but what is typed must be a positive number.
+  const isAreaInvalid = Boolean(input.optional.areaHectares?.trim()) && !optional.areaHectares;
 
-  if (commercialName && activeIngredient && dosage && unit && date && isDateAllowed && tankLoads) {
+  if (commercialName && activeIngredient && dosage && unit && date && isDateAllowed && tankLoads && !isAreaInvalid) {
     return {
       valid: true,
-      application: { commercialName, activeIngredient, dosage, unit, date, tankLoads },
+      application: {
+        commercialName,
+        activeIngredient,
+        dosage,
+        unit,
+        date,
+        tankLoads,
+        ...optional,
+      },
     };
   }
 
@@ -78,6 +110,7 @@ export function validateApplication(input: ApplicationInput, period: Period): Ap
   if (!date) errors.date = 'required';
   else if (!isDateAllowed) errors.date = 'outsidePeriod';
   if (!tankLoads) errors.tankLoads = input.tankLoads.trim() ? 'notPositive' : 'required';
+  if (isAreaInvalid) errors.areaHectares = 'notPositive';
   return { valid: false, errors };
 }
 

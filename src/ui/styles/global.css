@@ -311,3 +311,30 @@ textarea:focus-visible {
   font-weight: 400;
   text-align: left;
 }
+
+.optional-field {
+  display: grid;
+  gap: 0.25rem;
+}
+
+.text-button {
+  justify-self: start;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--leaf);
+  font-size: 1rem;
+  text-decoration: underline;
+}
+
+.field-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+}
+
+.field-choices button {
+  min-height: 2.75rem;
+  font-size: 1rem;
+}

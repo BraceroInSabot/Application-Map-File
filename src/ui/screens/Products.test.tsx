@@ -149,6 +149,48 @@ describe('US-03 applied products', () => {
     expect(screen.getByText(/A data não pode ser antes de 01\/02\/2026/)).toBeInTheDocument();
   });
 
+  it('US-04 scenario 1: shows no optional field until asked', async () => {
+    await openProducts();
+
+    await addProduct('Produto A');
+
+    expect(screen.queryByText(/receituário/)).not.toBeInTheDocument();
+  });
+
+  // The PDF half of scenario 2 belongs to US-08.
+  it('US-04 scenario 2: keeps an included prescription number', async () => {
+    await openProducts();
+    click('Adicionar produto');
+    await heading('Novo produto');
+    fillProduct('Produto A');
+    click('Incluir mais campos');
+    click('Nº do receituário');
+    fill('Nº do receituário', '123');
+
+    click('Salvar produto');
+    await heading('Produtos');
+
+    expect(screen.getByText('Nº do receituário: 123')).toBeInTheDocument();
+  });
+
+  it('US-04 scenario 3: hiding a filled field, once confirmed, clears it', async () => {
+    await openProducts();
+    click('Adicionar produto');
+    await heading('Novo produto');
+    fillProduct('Produto A');
+    click('Incluir mais campos');
+    click('Observações');
+    fill('Observações', 'Vento forte');
+
+    click('Ocultar Observações');
+    expect(field('Observações').value).toBe('Vento forte');
+    click('Ocultar e apagar');
+    click('Salvar produto');
+    await heading('Produtos');
+
+    expect(screen.queryByText(/Vento forte/)).not.toBeInTheDocument();
+  });
+
   it('edits and removes a product', async () => {
     await openProducts();
     await addProduct('Produto A');

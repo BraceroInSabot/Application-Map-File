@@ -68,7 +68,7 @@ src/
 ### 5.1 Entities
 - **CatalogItem:** `type` (producer, property, crop, operator), `name`, `isDefault`.
 - **SprayRecord:** copies of the chosen names, start date, end date, targets (pests/diseases), sprayer activation (one side, both sides), status (`draft`, `finalized`), two optional signatures.
-- **Application:** record id, commercial name, active ingredient, dosage, unit, date, number of tank loads, and optional field plots, area (ha) and prescription number.
+- **Application:** record id, commercial name, active ingredient, dosage, unit, date, number of tank loads, and optional field plots, area (ha), spray volume, flow rate, speed, prescription number and notes.
 
 ### 5.2 Rules
 - At most one default per catalog type. Duplicate names are rejected, ignoring case and outer spaces.
@@ -80,11 +80,11 @@ src/
 - Dosage, area and tank loads must be greater than zero. Tank loads accept decimals.
 - Empty optional fields are saved as `null`.
 - Signatures are optional and are not certified digital signatures.
-- Only finalized records generate a PDF (A4 landscape). The prescription number, area and plots appear only when filled.
+- Only finalized records generate a PDF (A4 landscape). All optional fields are always present in the final record, filled or empty (US-04).
 - Backup is a JSON file with a format version. Import is all or nothing.
 
 ### 5.3 Fields excluded on purpose
-Do **not** add: sprayer model, tractor model, gear, spray volume, flow rate, speed, notes.
+Do **not** add: sprayer model, tractor model, gear.
 
 ---
 
@@ -108,7 +108,7 @@ These are proposals in the user stories, not confirmed decisions.
 3. Importing a backup replaces all data on the device, after confirmation.
 4. Dosage units are L, mL, kg and g. The dosage basis (per tank, per hectare or per spray volume) is undefined.
 5. Decided on 2026-12-31: a product only accepts an application date inside the record period (both ends included). Still open: whether finalizing is blocked when the period changes afterwards (US-05 scenario 3 says warning only).
-6. Optional fields belong to each application, not to the whole record.
+6. Confirmed: optional fields belong to each application, not to the whole record.
 7. The app reminds the user to back up after 30 days without an export.
 
 ---
@@ -166,3 +166,5 @@ These are proposals in the user stories, not confirmed decisions.
 - US-03 decisions: units L, mL, kg and g are provisional and no dosage basis is stored (open point 4). A dot followed by three digits is rejected so "1.000" is not read as 1.
 - US-03 pending: T04/T05 layouts and the unit/basis definition need owner approval. Products stay in memory with the draft until US-05.
 - US-03 change (owner request): the product form refuses dates outside the record period, and the product list flags products left outside a period changed later. A period bound not yet filled in does not limit the date.
+- US-04 (optional fields, issue #5 as updated): "Incluir mais campos" adds plots, area (ha), spray volume, flow rate, speed, prescription number and notes per product; hiding a filled field asks first and clears it. Spray volume, flow rate and speed are free text because no units are defined.
+- Open: US-08 still lists spray volume, flow rate, speed and notes as left out of the PDF, and hides an empty prescription column. This conflicts with US-04 and must be settled before US-08.
