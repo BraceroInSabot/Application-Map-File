@@ -148,3 +148,9 @@ These are proposals in the user stories, not confirmed decisions.
 ### 2026-12-31
 - Split `US - App Ficha de Pulverizacao.md` into `docs/initial requirements/` (`00-overview.md` plus one file per user story). Text unchanged; the original file was kept.
 - Updated the user stories path under "Sources of truth".
+- Created GitHub issues #1 to #10, one per user story, in build order (#1 = US-10, #10 = US-09).
+- Issue #11 (setup): React, TypeScript (strict), Vite, `vite-plugin-pwa` and Vitest; `src/` layers; minimal home screen (T01) with "Nova ficha" and "Cadastros" disabled until US-02 and US-01.
+- Supporting dev dependencies added: `@vitejs/plugin-react`, `jsdom`, React Testing Library (`@testing-library/react`, `dom`, `jest-dom`) and React types. No linter yet.
+- App name "Ficha de Pulverização" and the icons in `public/` are placeholders.
+- A new app version activates only after the app is closed (`registerType: 'prompt'`).
+- Commands: `npm install`, `npm run dev`, `npm test`, `npm run build`, `npm run preview`.
