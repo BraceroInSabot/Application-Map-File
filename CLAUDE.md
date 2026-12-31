@@ -103,11 +103,11 @@ Do **not** add: sprayer model, tractor model, gear.
 
 These are proposals in the user stories, not confirmed decisions.
 
-1. Editing a finalized record returns it to draft and removes its signatures.
+1. Confirmed (US-05): editing a finalized record returns it to draft and removes its signatures.
 2. Duplicating a record copies header and applications, but not dates or signatures.
 3. Importing a backup replaces all data on the device, after confirmation.
 4. Dosage units are L, mL, kg and g. The dosage basis (per tank, per hectare or per spray volume) is undefined.
-5. Decided on 2026-12-31: a product only accepts an application date inside the record period (both ends included). Still open: whether finalizing is blocked when the period changes afterwards (US-05 scenario 3 says warning only).
+5. Confirmed (US-05): a product only accepts an application date inside the record period. If the period changes afterwards, the review warns and finalizing is still allowed.
 6. Confirmed: optional fields belong to each application, not to the whole record.
 7. The app reminds the user to back up after 30 days without an export.
 
@@ -168,3 +168,5 @@ These are proposals in the user stories, not confirmed decisions.
 - US-03 change (owner request): the product form refuses dates outside the record period, and the product list flags products left outside a period changed later. A period bound not yet filled in does not limit the date.
 - US-04 (optional fields, issue #5 as updated): "Incluir mais campos" adds plots, area (ha), spray volume, flow rate, speed, prescription number and notes per product; hiding a filled field asks first and clears it. Spray volume, flow rate and speed are free text because no units are defined.
 - Open: US-08 still lists spray volume, flow rate, speed and notes as left out of the PDF, and hides an empty prescription column. This conflicts with US-04 and must be settled before US-08.
+- US-05 (drafts and finalization, issue #6): records are saved on every change, including a half-typed product (database version 3, `sprayRecords`). The home screen lists them (replacing "Continuar ficha"), and the review screen (T06, `#/ficha/revisao`) lists pending items, warns about out-of-period products and finalizes.
+- US-05 pending: search, duplicate and delete belong to US-07, and removing signatures on edit to US-06.

@@ -1,11 +1,8 @@
 import { useState } from 'react';
 import { MAX_APPLICATIONS, type Application } from '../../domain/application';
-import { formatDate } from '../../domain/formatDate';
-import { OPTIONAL_FIELDS } from '../../domain/optionalFields';
 import { isWithinPeriod, type Period } from '../../domain/sprayRecord';
+import { ProductDetails } from '../components/ProductDetails';
 import { ScreenHeader } from '../components/ScreenHeader';
-import { formatNumber } from '../formatNumber';
-import { OPTIONAL_LABELS } from '../optionalLabels';
 import { periodMessage } from '../periodMessage';
 import { productRoute, ROUTES } from '../routes';
 
@@ -44,21 +41,7 @@ export function ProductsScreen({ applications, period, onRemove }: ProductsScree
           {applications.map((item) => (
             <li key={item.id} className="catalog-row">
               <div className="product">
-                <strong>{item.commercialName}</strong>
-                <span>{item.activeIngredient}</span>
-                <span>
-                  Dosagem: {formatNumber(item.dosage)} {item.unit}
-                </span>
-                <span>Data: {formatDate(item.date)}</span>
-                <span>Bombas: {formatNumber(item.tankLoads)}</span>
-                {OPTIONAL_FIELDS.map((field) => {
-                  const value = item[field];
-                  return value === null ? null : (
-                    <span key={field}>
-                      {OPTIONAL_LABELS[field]}: {typeof value === 'number' ? formatNumber(value) : value}
-                    </span>
-                  );
-                })}
+                <ProductDetails item={item} />
                 {/* The period can change after the product was saved. */}
                 {!isWithinPeriod(item.date, period) && (
                   <span className="form-error">{periodMessage(period)} Edite o produto.</span>
@@ -116,6 +99,9 @@ export function ProductsScreen({ applications, period, onRemove }: ProductsScree
         <button type="button" className="button-primary" onClick={add}>
           Adicionar produto
         </button>
+        <a className="button-secondary" href={ROUTES.review}>
+          Revisar ficha
+        </a>
       </footer>
     </div>
   );

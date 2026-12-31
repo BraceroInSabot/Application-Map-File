@@ -5,6 +5,7 @@
   --leaf: #14532d;
   --rule: #8a9a90;
   --danger: #9b1c1c;
+  --warning: #8a5a00;
   --disabled: #e4e9e5;
   --disabled-ink: #3f4a43;
   --gutter: 1.25rem;
@@ -337,4 +338,63 @@ textarea:focus-visible {
 .field-choices button {
   min-height: 2.75rem;
   font-size: 1rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+}
+
+.record-link {
+  display: grid;
+  color: var(--ink);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.record-link strong {
+  font-size: 1.25rem;
+}
+
+.pendencies,
+.warning {
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--danger);
+  border-radius: 0.375rem;
+}
+
+.warning {
+  border-color: var(--warning);
+}
+
+.pendencies ul,
+.warning ul {
+  padding-left: 1.25rem;
+}
+
+.pendencies a {
+  display: inline-block;
+  padding-block: 0.625rem;
+  color: var(--danger);
+  font-weight: 600;
+}
+
+.summary {
+  display: grid;
+  gap: 0.75rem;
+}
+
+.summary dt {
+  font-weight: 600;
+}
+
+.summary dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.save-error {
+  padding: 0.75rem var(--gutter);
+  background: var(--danger);
+  color: var(--paper);
+  font-weight: 600;
 }

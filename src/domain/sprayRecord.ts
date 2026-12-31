@@ -16,6 +16,13 @@ export type SprayRecordDraft = Record<CatalogType, string | null> & {
   applications: Application[];
 };
 
+export type RecordStatus = 'draft' | 'finalized';
+
+export type SprayRecord = SprayRecordDraft & {
+  id: string;
+  status: RecordStatus;
+};
+
 export const EMPTY_DRAFT: SprayRecordDraft = {
   producer: null,
   property: null,
