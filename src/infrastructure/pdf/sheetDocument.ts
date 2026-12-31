@@ -8,7 +8,6 @@ import {
   SHEET_NOTES,
   SHEET_TITLE,
   SHEET_WIDTH,
-  SIGNATURE_TITLES,
   TARGETS_TITLE,
   type Sheet,
 } from '../../application/sheet';
@@ -20,6 +19,7 @@ const GREY = '#6a6a6a';
 const INK = '#1a1a1a';
 const SIDE_MARGIN = (PAGE_WIDTH - SHEET_WIDTH) / 2;
 const SIGNATURE_WIDTH = 205;
+const SIGNATURE_HEIGHT = 27;
 /** The paper form leaves the second signature short of the right edge. */
 const SIGNATURE_GAP = 281;
 
@@ -153,14 +153,18 @@ function productsTable({ rows }: Sheet): Content {
   );
 }
 
-function signature(title: string) {
+function signature({ title, svg }: Sheet['signatures'][number]) {
+  const drawing: Content = svg
+    ? { svg, fit: [SIGNATURE_WIDTH, SIGNATURE_HEIGHT], alignment: 'center' }
+    : { canvas: [{ type: 'rect', x: 0, y: 0, w: 1, h: SIGNATURE_HEIGHT, lineColor: '#ffffff' }] };
   return {
     width: SIGNATURE_WIDTH,
     stack: [
       { text: title, bold: true, fontSize: 9 },
+      drawing,
       {
         canvas: [
-          { type: 'line' as const, x1: 0, y1: 22, x2: SIGNATURE_WIDTH, y2: 22, lineWidth: BORDER },
+          { type: 'line' as const, x1: 0, y1: 1, x2: SIGNATURE_WIDTH, y2: 1, lineWidth: BORDER },
         ],
       },
     ],
@@ -168,7 +172,7 @@ function signature(title: string) {
 }
 
 export function buildSheetDocument(sheet: Sheet): TDocumentDefinitions {
-  const [applicator, technician] = SIGNATURE_TITLES;
+  const [applicator, technician] = sheet.signatures;
   return {
     pageSize: 'A4',
     pageOrientation: 'landscape',

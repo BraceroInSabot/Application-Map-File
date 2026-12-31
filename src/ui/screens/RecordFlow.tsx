@@ -3,8 +3,10 @@ import type { Catalog } from '../../application/catalog';
 import { startSprayRecord } from '../../application/newSprayRecord';
 import type { ProductSuggestions } from '../../application/productSuggestions';
 import type { SheetExport } from '../../application/sheetExport';
+import { SIGNATURE_TITLES } from '../../application/sheet';
 import { createRecordId } from '../../application/sprayRecords';
 import { MAX_APPLICATIONS, saveApplication } from '../../domain/application';
+import { isSignatureRole } from '../../domain/signature';
 import { EMPTY_DRAFT, type SprayRecord, type SprayRecordDraft } from '../../domain/sprayRecord';
 import { ROUTES } from '../routes';
 import type { RecordSession } from '../session';
@@ -13,6 +15,7 @@ import { ProductFormScreen, toInput } from './ProductFormScreen';
 import { ProductsScreen } from './ProductsScreen';
 import { RecordHeaderScreen } from './RecordHeaderScreen';
 import { ReviewScreen } from './ReviewScreen';
+import { SignatureScreen } from './SignatureScreen';
 
 interface RecordFlowProps {
   catalog: Catalog;
@@ -51,16 +54,16 @@ export function RecordFlow({ catalog, products, sheets, route, session, onSessio
   const update = (changes: Partial<RecordSession>) =>
     onSessionChange((current) => ({ ...current, ...changes, isDirty: true }));
 
-  // Changing the data of a finalized record returns it to draft.
+  // Changing the data of a record returns it to draft and removes its signatures.
   const changeRecord = (changes: Partial<SprayRecordDraft>) =>
     onSessionChange((current) => ({
       ...current,
       isDirty: true,
-      record: { ...(current.record ?? record), ...changes, status: 'draft' },
+      record: { ...(current.record ?? record), ...changes, status: 'draft', signatures: {} },
     }));
 
-  // The form is opened from the list, so returning there also drops it from the history.
-  const goToProducts = () => window.history.back();
+  // Forms are opened from the screen they return to, which also drops them from the history.
+  const goBack = () => window.history.back();
 
   if (route.startsWith(`${ROUTES.products}/`)) {
     const edited = record.applications.find((item) => route === `${ROUTES.products}/${item.id}`);
@@ -82,12 +85,32 @@ export function RecordFlow({ catalog, products, sheets, route, session, onSessio
               applications: saveApplication(record.applications, application, edited?.id),
             });
             update({ unsavedProduct: null });
-            goToProducts();
+            goBack();
           }}
           onCancel={() => {
             update({ unsavedProduct: null });
-            goToProducts();
+            goBack();
           }}
+        />
+      );
+    }
+  }
+
+  if (route.startsWith(`${ROUTES.signature}/`)) {
+    const role = route.slice(ROUTES.signature.length + 1);
+    if (isSignatureRole(role)) {
+      return (
+        <SignatureScreen
+          key={role}
+          title={SIGNATURE_TITLES[role]}
+          // Signing is not a data change: the status and the other signature are kept.
+          onConfirm={(signature) => {
+            update({
+              record: { ...record, signatures: { ...record.signatures, [role]: signature } },
+            });
+            goBack();
+          }}
+          onCancel={goBack}
         />
       );
     }

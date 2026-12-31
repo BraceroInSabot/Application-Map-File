@@ -5,7 +5,10 @@ import { sampleRecord } from '../../test-records';
 import { renderSheetPdf } from './renderSheetPdf';
 
 async function render(products: number, text = '') {
-  const file = await renderSheetPdf(sampleRecord(products, text));
+  const file = await renderSheetPdf({
+    ...sampleRecord(products, text),
+    signatures: { applicator: [[[10, 10], [200, 90]]], technician: [[[5, 5]]] },
+  });
   const bytes = Buffer.from(await file.arrayBuffer());
   return { file, bytes, source: bytes.toString('latin1') };
 }

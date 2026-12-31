@@ -36,8 +36,8 @@ T06, T07.
 * O desenho na tela é um registro simples, não uma assinatura digital certificada.
 
 ### Definition of Ready (DoR)
-* [ ] Premissa 1 confirmada
-* [ ] Esboço da T07 aprovado
+* [x] Premissa 1 confirmada
+* [x] Esboço da T07 aprovado
 
 ### Definition of Done (DoD)
 * [ ] Código revisado via Pull Request
