@@ -4,8 +4,8 @@
 set -euo pipefail
 
 # Raise VERSION_CODE on every release, or the phone will not treat it as an update.
-VERSION_CODE=1
-VERSION_NAME=1.0.0
+VERSION_CODE=2
+VERSION_NAME=1.0.1
 
 ANDROID_DIR="$(cd "$(dirname "$0")" && pwd)"
 ROOT="$(dirname "$ANDROID_DIR")"
@@ -46,8 +46,9 @@ aapt package -f -M "$ANDROID_DIR/AndroidManifest.xml" -S "$BUILD/res" \
   --version-code "$VERSION_CODE" --version-name "$VERSION_NAME"
 
 # Java 8 class files are the newest that dalvik-exchange reads.
-javac -nowarn -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$BUILD/classes" \
-  $(find "$ANDROID_DIR/src" "$BUILD/gen" -name '*.java')
+# Read the list line by line: the project path may contain spaces.
+mapfile -t SOURCES < <(find "$ANDROID_DIR/src" "$BUILD/gen" -name '*.java')
+javac -nowarn -source 8 -target 8 -bootclasspath "$ANDROID_JAR" -d "$BUILD/classes" "${SOURCES[@]}"
 dalvik-exchange --dex --output="$BUILD/dex/classes.dex" "$BUILD/classes"
 (cd "$BUILD/dex" && zip -q "$BUILD/unsigned.apk" classes.dex)
 

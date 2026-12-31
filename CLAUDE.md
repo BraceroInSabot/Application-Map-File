@@ -189,3 +189,5 @@ These are proposals in the user stories, not confirmed decisions.
 - US-10 pending: install, airplane mode, update over an install, date pickers, signature, save, share and import must be tested on a real Android phone. The iPhone has no APK: it needs the PWA published over HTTPS. The icon in `public/` is still a placeholder.
 - Interface refresh (owner request before release): page background `#F2F0EF` with white fields and cards, green header band, line icons from `src/ui/components/Icon.tsx` (no new dependency, always decorative and next to text), and "Cópia de segurança" turned from a text link into a menu button beside "Cadastros". The Android window and the web manifest use the same background.
 - Added a test that the import refuses an empty (0 byte) file.
+- Fixed `android/build.sh`: it failed when the project path contained a space.
+- Built Android version 1.0.1 (code 2) with the interface refresh.
