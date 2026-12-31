@@ -1,17 +1,20 @@
 import { useState } from 'react';
 import { MAX_APPLICATIONS, type Application } from '../../domain/application';
 import { formatDate } from '../../domain/formatDate';
+import { isWithinPeriod, type Period } from '../../domain/sprayRecord';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { formatNumber } from '../formatNumber';
+import { periodMessage } from '../periodMessage';
 import { productRoute, ROUTES } from '../routes';
 
 interface ProductsScreenProps {
   applications: Application[];
+  period: Period;
   onRemove: (id: number) => void;
 }
 
 /** T04: the products applied in the record (US-03). */
-export function ProductsScreen({ applications, onRemove }: ProductsScreenProps) {
+export function ProductsScreen({ applications, period, onRemove }: ProductsScreenProps) {
   const [removingId, setRemovingId] = useState<number | null>(null);
   const [showsLimit, setShowsLimit] = useState(false);
 
@@ -46,6 +49,10 @@ export function ProductsScreen({ applications, onRemove }: ProductsScreenProps) 
                 </span>
                 <span>Data: {formatDate(item.date)}</span>
                 <span>Bombas: {formatNumber(item.tankLoads)}</span>
+                {/* The period can change after the product was saved. */}
+                {!isWithinPeriod(item.date, period) && (
+                  <span className="form-error">{periodMessage(period)} Edite o produto.</span>
+                )}
               </div>
               {removingId === item.id ? (
                 <div role="group" aria-label={`Confirmar remoção de ${item.commercialName}`}>

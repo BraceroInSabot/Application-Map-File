@@ -76,6 +76,7 @@ src/
 - Required to finalize: producer, property, crop, start date, end date, and 1 to 10 applications.
 - Required per application: commercial name, active ingredient, dosage with unit, date, tank loads.
 - The end date cannot be before the start date.
+- An application date must be inside the record period.
 - Dosage, area and tank loads must be greater than zero. Tank loads accept decimals.
 - Empty optional fields are saved as `null`.
 - Signatures are optional and are not certified digital signatures.
@@ -106,7 +107,7 @@ These are proposals in the user stories, not confirmed decisions.
 2. Duplicating a record copies header and applications, but not dates or signatures.
 3. Importing a backup replaces all data on the device, after confirmation.
 4. Dosage units are L, mL, kg and g. The dosage basis (per tank, per hectare or per spray volume) is undefined.
-5. An application date outside the record period only shows a warning.
+5. Decided on 2026-12-31: a product only accepts an application date inside the record period (both ends included). Still open: whether finalizing is blocked when the period changes afterwards (US-05 scenario 3 says warning only).
 6. Optional fields belong to each application, not to the whole record.
 7. The app reminds the user to back up after 30 days without an export.
 
@@ -164,3 +165,4 @@ These are proposals in the user stories, not confirmed decisions.
 - US-03 (applied products): product list (T04) and product form (T05) with required-field validation, the 10-product limit, editing, removal and suggestions of earlier products (name and ingredient only). Database version 2 adds `knownProducts`.
 - US-03 decisions: units L, mL, kg and g are provisional and no dosage basis is stored (open point 4). A dot followed by three digits is rejected so "1.000" is not read as 1.
 - US-03 pending: T04/T05 layouts and the unit/basis definition need owner approval. Products stay in memory with the draft until US-05.
+- US-03 change (owner request): the product form refuses dates outside the record period, and the product list flags products left outside a period changed later. A period bound not yet filled in does not limit the date.

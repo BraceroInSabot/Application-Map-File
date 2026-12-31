@@ -72,6 +72,7 @@ export function RecordFlow({ catalog, products, route, session, onSessionChange 
           products={products}
           title={edited ? 'Editar produto' : 'Novo produto'}
           input={input}
+          period={draft}
           onChange={(changed) =>
             onSessionChange((current) => ({ ...current, unsavedProduct: { route, input: changed } }))
           }
@@ -93,6 +94,7 @@ export function RecordFlow({ catalog, products, route, session, onSessionChange 
     return (
       <ProductsScreen
         applications={draft.applications}
+        period={draft}
         onRemove={(id) =>
           changeDraft({ applications: draft.applications.filter((item) => item.id !== id) })
         }

@@ -24,10 +24,14 @@ const field = (label: string) => screen.getByLabelText<HTMLInputElement>(label);
 const fill = (label: string, value: string) => fireEvent.change(field(label), { target: { value } });
 const click = (name: string) => fireEvent.click(screen.getByRole('button', { name }));
 
-async function openProducts() {
+async function openProducts(period?: { start: string; end: string }) {
   render(<App catalog={createCatalog(createDexieCatalogRepository(database))} products={products} />);
   fireEvent.click(screen.getByRole('link', { name: 'Nova ficha' }));
   await heading('Nova ficha');
+  if (period) {
+    fill('Início', period.start);
+    fill('Término', period.end);
+  }
   click('Avançar');
   await heading('Produtos');
 }
@@ -117,6 +121,32 @@ describe('US-03 applied products', () => {
     window.history.back();
 
     await heading('Nova ficha');
+  });
+
+  it('refuses an application date outside the record period', async () => {
+    await openProducts({ start: '2026-01-11', end: '2026-01-20' });
+    click('Adicionar produto');
+    await heading('Novo produto');
+    fillProduct('Produto A');
+
+    click('Salvar produto');
+
+    expect(screen.getByRole('alert')).toHaveTextContent(
+      'A data deve estar entre 11/01/2026 e 20/01/2026.',
+    );
+  });
+
+  it('flags a product left outside a period changed later', async () => {
+    await openProducts();
+    await addProduct('Produto A');
+    fireEvent.click(screen.getByRole('link', { name: 'Voltar' }));
+    await heading('Nova ficha');
+    fill('Início', '2026-02-01');
+
+    click('Avançar');
+    await heading('Produtos');
+
+    expect(screen.getByText(/A data não pode ser antes de 01\/02\/2026/)).toBeInTheDocument();
   });
 
   it('edits and removes a product', async () => {

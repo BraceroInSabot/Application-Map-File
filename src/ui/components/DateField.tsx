@@ -5,10 +5,13 @@ interface DateFieldProps {
   label: string;
   value: string | null;
   error?: string;
+  /** Limits offered by the native picker. */
+  min?: string | null;
+  max?: string | null;
   onChange: (isoDate: string | null) => void;
 }
 
-export function DateField({ id, label, value, error, onChange }: DateFieldProps) {
+export function DateField({ id, label, value, error, min, max, onChange }: DateFieldProps) {
   const errorId = `${id}-error`;
 
   return (
@@ -17,6 +20,8 @@ export function DateField({ id, label, value, error, onChange }: DateFieldProps)
       <input
         id={id}
         type="date"
+        min={min ?? undefined}
+        max={max ?? undefined}
         value={value ?? ''}
         onChange={(event) => onChange(event.target.value || null)}
         aria-invalid={Boolean(error)}

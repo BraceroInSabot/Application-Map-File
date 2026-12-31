@@ -1,3 +1,5 @@
+import { isWithinPeriod, type Period } from './sprayRecord';
+
 /** A product applied in a record (US-03). */
 export const MAX_APPLICATIONS = 10;
 
@@ -36,7 +38,7 @@ export const EMPTY_APPLICATION_INPUT: ApplicationInput = {
   tankLoads: '',
 };
 
-export type ApplicationErrors = Partial<Record<keyof ApplicationInput, 'required' | 'notPositive'>>;
+export type ApplicationErrors = Partial<Record<keyof ApplicationInput, 'required' | 'notPositive' | 'outsidePeriod'>>;
 
 export type ApplicationResult =
   | { valid: true; application: Omit<Application, 'id'> }
@@ -53,14 +55,15 @@ export function parsePositiveNumber(text: string): number | null {
   return value > 0 ? value : null;
 }
 
-export function validateApplication(input: ApplicationInput): ApplicationResult {
+export function validateApplication(input: ApplicationInput, period: Period): ApplicationResult {
   const commercialName = input.commercialName.trim();
   const activeIngredient = input.activeIngredient.trim();
   const dosage = parsePositiveNumber(input.dosage);
   const tankLoads = parsePositiveNumber(input.tankLoads);
   const { unit, date } = input;
+  const isDateAllowed = isWithinPeriod(date, period);
 
-  if (commercialName && activeIngredient && dosage && unit && date && tankLoads) {
+  if (commercialName && activeIngredient && dosage && unit && date && isDateAllowed && tankLoads) {
     return {
       valid: true,
       application: { commercialName, activeIngredient, dosage, unit, date, tankLoads },
@@ -73,6 +76,7 @@ export function validateApplication(input: ApplicationInput): ApplicationResult 
   if (!dosage) errors.dosage = input.dosage.trim() ? 'notPositive' : 'required';
   if (!unit) errors.unit = 'required';
   if (!date) errors.date = 'required';
+  else if (!isDateAllowed) errors.date = 'outsidePeriod';
   if (!tankLoads) errors.tankLoads = input.tankLoads.trim() ? 'notPositive' : 'required';
   return { valid: false, errors };
 }

@@ -13,10 +13,12 @@ import {
   type ApplicationInput,
   type DosageUnit,
 } from '../../domain/application';
+import type { Period } from '../../domain/sprayRecord';
 import { DateField } from '../components/DateField';
 import { ScreenHeader } from '../components/ScreenHeader';
 import { TextField } from '../components/TextField';
 import { formatNumber } from '../formatNumber';
+import { periodMessage } from '../periodMessage';
 import { ROUTES } from '../routes';
 
 const MESSAGES = {
@@ -41,6 +43,8 @@ interface ProductFormScreenProps {
   products: ProductSuggestions;
   title: string;
   input: ApplicationInput;
+  /** The application date must fall inside the record period. */
+  period: Period;
   onChange: (input: ApplicationInput) => void;
   onSave: (application: Omit<Application, 'id'>) => void;
   onCancel: () => void;
@@ -48,7 +52,7 @@ interface ProductFormScreenProps {
 
 /** T05: the required fields of one applied product (US-03). */
 export function ProductFormScreen(props: ProductFormScreenProps) {
-  const { products, title, input, onChange, onSave, onCancel } = props;
+  const { products, title, input, period, onChange, onSave, onCancel } = props;
   const [errors, setErrors] = useState<ApplicationErrors>({});
   const [known, setKnown] = useState<KnownProduct[]>([]);
   const [isChoosing, setIsChoosing] = useState(false);
@@ -65,7 +69,7 @@ export function ProductFormScreen(props: ProductFormScreenProps) {
 
   function handleSubmit(event: FormEvent) {
     event.preventDefault();
-    const result = validateApplication(input);
+    const result = validateApplication(input, period);
     if (!result.valid) {
       setErrors(result.errors);
       return;
@@ -76,7 +80,8 @@ export function ProductFormScreen(props: ProductFormScreenProps) {
 
   const message = (field: keyof ApplicationInput) => {
     const problem = errors[field];
-    return problem && MESSAGES[problem];
+    if (!problem) return undefined;
+    return problem === 'outsidePeriod' ? periodMessage(period) : MESSAGES[problem];
   };
   const suggestions = isChoosing ? matchProducts(known, input.commercialName) : [];
 
@@ -157,6 +162,8 @@ export function ProductFormScreen(props: ProductFormScreenProps) {
           label="Data da aplicação"
           value={input.date || null}
           error={message('date')}
+          min={period.startDate}
+          max={period.endDate}
           onChange={(date) => set('date', date ?? '')}
         />
         <TextField

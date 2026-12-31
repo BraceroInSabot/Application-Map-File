@@ -39,9 +39,23 @@ describe('validateApplication', () => {
       unit: '',
       date: '',
       tankLoads: '',
-    });
+    }, { startDate: null, endDate: null });
 
     expect(result.valid === false && Object.keys(result.errors)).toHaveLength(6);
+  });
+});
+
+describe('application date', () => {
+  const period = { startDate: '2026-01-10', endDate: '2026-01-20' };
+  const input = { ...product, dosage: '1', tankLoads: '2' };
+
+  it.each([
+    ['2026-01-09', false],
+    ['2026-01-10', true],
+    ['2026-01-20', true],
+    ['2026-01-21', false],
+  ])('%s is accepted: %s', (date, expected) => {
+    expect(validateApplication({ ...input, date }, period).valid).toBe(expected);
   });
 });
 

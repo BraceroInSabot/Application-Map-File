@@ -52,4 +52,4 @@ Estas regras não vieram das anotações nem das respostas anteriores. Confirme 
 2. Duplicar uma ficha copia cabeçalho e produtos, mas não copia período, datas de aplicação e assinaturas.
 3. A importação substitui todos os dados do aparelho, após confirmação.
 4. Unidades de dosagem iniciais: L, mL, kg e g. A base da dosagem (por bomba, hectare ou volume de calda) ainda precisa ser definida.
-5. Data de aplicação fora do período gera aviso, sem bloquear.
+5. Confirmada como bloqueio: o produto só aceita data de aplicação dentro do período da ficha.

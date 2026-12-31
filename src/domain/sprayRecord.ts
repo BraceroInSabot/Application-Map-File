@@ -29,6 +29,13 @@ export const EMPTY_DRAFT: SprayRecordDraft = {
   applications: [],
 };
 
+export type Period = Pick<SprayRecordDraft, 'startDate' | 'endDate'>;
+
+/** Both ends are inclusive. A bound that is not filled in yet does not limit. */
+export function isWithinPeriod(date: string, { startDate, endDate }: Period): boolean {
+  return (!startDate || date >= startDate) && (!endDate || date <= endDate);
+}
+
 /** The end date may equal the start date, but never precede it. */
 export function isPeriodValid({ startDate, endDate }: SprayRecordDraft): boolean {
   // ISO dates sort chronologically as plain strings.
