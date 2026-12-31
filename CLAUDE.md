@@ -84,7 +84,7 @@ src/
 - Backup is a JSON file with a format version. Import is all or nothing.
 
 ### 5.3 Fields excluded on purpose
-Do **not** add: sprayer model, tractor model, gear.
+Do **not** add: sprayer model, tractor model, gear. The PDF prints their labels with a blank value, so that it matches the paper form.
 
 ---
 
@@ -170,3 +170,8 @@ These are proposals in the user stories, not confirmed decisions.
 - Open: US-08 still lists spray volume, flow rate, speed and notes as left out of the PDF, and hides an empty prescription column. This conflicts with US-04 and must be settled before US-08.
 - US-05 (drafts and finalization, issue #6): records are saved on every change, including a half-typed product (database version 3, `sprayRecords`). The home screen lists them (replacing "Continuar ficha"), and the review screen (T06, `#/ficha/revisao`) lists pending items, warns about out-of-period products and finalizes.
 - US-05 pending: search, duplicate and delete belong to US-07, and removing signatures on edit to US-06.
+- US-08 (PDF and sharing, issue #8 as updated): "Gerar PDF" on a finalized record opens the preview (T08, `#/ficha/pdf`), with download and, where the browser supports it, sharing. The PDF copies the client's paper form on one A4 landscape page: every column and all ten rows, the activation boxes, the notes and two blank signature lines. `src/application/sheet.ts` is the single description used by the PDF and the preview.
+- US-08 decision (owner: "the result must be equal to the sheet"): empty optional columns are kept and the three excluded fields are printed as blank labels. This replaces scenarios 2 and 3 as written in the issue, and settles the earlier US-08/US-04 conflict. The label "Data de termino" is copied from the paper form as printed.
+- US-08: added `pdfmake` and `@types/pdfmake`. Montserrat Regular and Bold (OFL, subset to Latin characters) are bundled in `src/infrastructure/pdf/fonts/`. The PDF code is loaded on demand and precached for offline use.
+- US-08 pending: sharing must be tested by hand on Android and iOS (needs HTTPS). Drawn signatures come with US-06.
+- US-08 change (owner request): the values in the products table are centred, in the PDF and in the preview.

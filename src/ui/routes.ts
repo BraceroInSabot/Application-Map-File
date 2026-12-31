@@ -3,6 +3,7 @@ export const ROUTES = {
   catalogs: '#/cadastros',
   record: '#/ficha',
   review: '#/ficha/revisao',
+  pdf: '#/ficha/pdf',
   products: '#/ficha/produtos',
   newProduct: '#/ficha/produtos/novo',
 } as const;
