@@ -60,6 +60,7 @@
 
 .sheet .sheet-products td {
   height: calc(26 * var(--pt));
+  text-align: center;
 }
 
 .sheet .sheet-products td:first-child {

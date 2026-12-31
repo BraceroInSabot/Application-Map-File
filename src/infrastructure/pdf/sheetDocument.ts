@@ -58,8 +58,15 @@ export function fitFontSize(text: string, width: number, height: number, base = 
   return size;
 }
 
-const value = (text: string, width: number, height: number, base = 8): TableCell => ({
+const value = (
+  text: string,
+  width: number,
+  height: number,
+  base = 8,
+  alignment: 'left' | 'center' = 'left',
+): TableCell => ({
   text,
+  alignment,
   fontSize: fitFontSize(text, inner(width), height, base),
   verticalAlignment: 'middle',
 });
@@ -136,7 +143,7 @@ function productsTable({ rows }: Sheet): Content {
   // As on paper, the row number sits at the top centre of its box.
   const body = rows.map(([number, ...cells]) => [
     { text: number, fontSize: 7, alignment: 'center', margin: [0, 3, 0, 0] } as TableCell,
-    ...cells.map((text, index) => value(text, COLUMNS[index + 1]!.width, 25)),
+    ...cells.map((text, index) => value(text, COLUMNS[index + 1]!.width, 25, 8, 'center')),
   ]);
   return table(
     COLUMNS.map((column) => column.width),

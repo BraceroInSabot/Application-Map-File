@@ -174,3 +174,4 @@ These are proposals in the user stories, not confirmed decisions.
 - US-08 decision (owner: "the result must be equal to the sheet"): empty optional columns are kept and the three excluded fields are printed as blank labels. This replaces scenarios 2 and 3 as written in the issue, and settles the earlier US-08/US-04 conflict. The label "Data de termino" is copied from the paper form as printed.
 - US-08: added `pdfmake` and `@types/pdfmake`. Montserrat Regular and Bold (OFL, subset to Latin characters) are bundled in `src/infrastructure/pdf/fonts/`. The PDF code is loaded on demand and precached for offline use.
 - US-08 pending: sharing must be tested by hand on Android and iOS (needs HTTPS). Drawn signatures come with US-06.
+- US-08 change (owner request): the values in the products table are centred, in the PDF and in the preview.
