@@ -1,0 +1,150 @@
+# CLAUDE.md: Spray Record App (App Ficha de Pulverização)
+
+A mobile-first PWA to record citrus spraying sheets in the field: offline, no server, no login.
+
+> **Sources of truth, in order of precedence**
+> 1. User stories: `docs/initial requirements/`, one file per story (US-01 to US-10, written in Portuguese). `00-overview.md` holds the index, users, screens and assumptions to validate.
+> 2. Functional and non-functional requirements: `docs/requirements.md`.
+> 3. This file (technical conventions).
+>
+> If two sources differ, the higher one wins. Report the difference to the project owner instead of choosing silently.
+>
+> **Loading context:** read this file, then only the story you are implementing and the stories it depends on.
+
+---
+
+## 1. Role and conduct
+
+- Act as a senior software engineer: analytical and technical, focused on architecture, clean code and testing.
+- **Golden rule:** business rules come only from the sources above. **When in doubt, ASK.** Never invent business rules, fields or agronomic values.
+- The app never calculates, suggests or pre-fills a **dosage**. The user always types it.
+- There is no visual identity yet. Keep the UI plain and high-contrast, and do not invent a logo or brand.
+
+---
+
+## 2. Language
+
+- Code, identifiers, comments and commit messages: **English**.
+- Everything the user sees (UI and PDF): **Brazilian Portuguese (pt-BR)**.
+- Dates are shown as `dd/mm/yyyy` and stored as ISO `yyyy-mm-dd` strings (calendar dates, no time zone conversion).
+
+---
+
+## 3. Stack
+
+| Concern | Tool |
+|---|---|
+| UI | React + TypeScript (`strict: true`), Vite |
+| PWA / offline | `vite-plugin-pwa` (service worker and manifest) |
+| Local storage | IndexedDB through Dexie, with versioned migrations |
+| PDF | pdfmake, generated on the device, fonts bundled for offline use |
+| Tests | Vitest, React Testing Library, `fake-indexeddb` |
+| Hosting | Static files over HTTPS |
+
+No backend, authentication, analytics or remote calls in this version. Ask before adding a dependency that is not listed.
+
+---
+
+## 4. Architecture
+
+Dependencies point inward.
+
+```
+src/
+  domain/          # entities, validation and rules; pure TypeScript
+  application/     # use cases; depend on repository and service interfaces
+  infrastructure/  # Dexie repositories, PDF, share, backup file, storage persistence
+  ui/              # React screens, components and hooks
+```
+
+- `domain/` imports nothing from React, Dexie or pdfmake.
+- Components never access Dexie directly; they call use cases.
+- Apply SOLID and Clean Code: small functions, expressive names, explicit error handling, named constants (for example `MAX_APPLICATIONS = 10`).
+
+---
+
+## 5. Domain summary
+
+### 5.1 Entities
+- **CatalogItem:** `type` (producer, property, crop, operator), `name`, `isDefault`.
+- **SprayRecord:** copies of the chosen names, start date, end date, targets (pests/diseases), status (`draft`, `finalized`), two optional signatures.
+- **Application:** record id, commercial name, active ingredient, dosage, unit, date, number of tank loads, and optional field plots, area (ha) and prescription number.
+
+### 5.2 Rules
+- At most one default per catalog type. Duplicate names are rejected, ignoring case and outer spaces.
+- A record stores **copies** of catalog names; editing or deleting a catalog item never changes saved records.
+- Required to finalize: producer, property, crop, start date, end date, and 1 to 10 applications.
+- Required per application: commercial name, active ingredient, dosage with unit, date, tank loads.
+- The end date cannot be before the start date.
+- Dosage, area and tank loads must be greater than zero. Tank loads accept decimals.
+- Empty optional fields are saved as `null`.
+- Signatures are optional and are not certified digital signatures.
+- Only finalized records generate a PDF (A4 landscape). The prescription number, area and plots appear only when filled.
+- Backup is a JSON file with a format version. Import is all or nothing.
+
+### 5.3 Fields excluded on purpose
+Do **not** add: sprayer activation type (one or two sides), sprayer model, tractor model, gear, spray volume, flow rate, speed, notes.
+
+---
+
+## 6. Non-functional requirements
+
+- Every feature works offline after the first load.
+- Current Chrome (Android) and Safari (iOS), from 360 px wide.
+- Touch targets of at least 44 px; numeric keyboard for numeric fields.
+- Proposed targets: open in up to 3 s and generate the PDF in up to 5 s on a mid-range phone.
+- No data loss on close or update: auto-save drafts and request persistent storage.
+- Data leaves the device only when the user shares or exports it.
+
+---
+
+## 7. Open points: confirm with the owner before implementing
+
+These are proposals in the user stories, not confirmed decisions.
+
+1. Editing a finalized record returns it to draft and removes its signatures.
+2. Duplicating a record copies header and applications, but not dates or signatures.
+3. Importing a backup replaces all data on the device, after confirmation.
+4. Dosage units are L, mL, kg and g. The dosage basis (per tank, per hectare or per spray volume) is undefined.
+5. An application date outside the record period only shows a warning.
+6. Optional fields belong to each application, not to the whole record.
+7. The app reminds the user to back up after 30 days without an export.
+
+---
+
+## 8. Build order
+
+1. US-10: PWA shell and offline support
+2. US-01: catalog values
+3. US-02: new record and period
+4. US-03, US-04: applications and optional fields
+5. US-05: drafts and finalization
+6. US-07, US-08: history, PDF and sharing
+7. US-06, US-09: signatures and backup
+
+---
+
+## 9. Testing and Definition of Done
+
+- Unit tests for the domain and use cases (fake repositories); integration tests for Dexie repositories and migrations; component tests for the main flows.
+- Every acceptance scenario of a story has an automated test.
+- A story is done when: code is reviewed via Pull Request, tests pass, and documentation and wiki are updated. US-08 and US-10 also require manual tests on Android and iOS.
+
+---
+
+## 10. Checklist before delivering code
+
+- [ ] Every business rule traces to a user story (US-XX)?
+- [ ] No excluded field and no unconfirmed open point implemented silently?
+- [ ] Works with the network turned off?
+- [ ] UI text in pt-BR and code in English?
+- [ ] Type check, lint and tests pass?
+- [ ] Existing local data survives the change (Dexie migration tested)?
+
+---
+
+## 11. Change log
+
+### 2026-12-31
+- Split `US - App Ficha de Pulverizacao.md` into `docs/initial requirements/` (`00-overview.md` plus one file per user story). Text unchanged; the original file was kept.
+- Updated the user stories path under "Sources of truth".
