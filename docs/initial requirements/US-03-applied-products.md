@@ -38,6 +38,7 @@ T04, T05.
 
 ### Regras de negócio
 * Cada ficha tem de 1 a 10 produtos.
+* A data de aplicação deve estar entre o início e o término da ficha, incluídos os dois dias.
 * A dosagem é sempre digitada pelo usuário. O app não calcula nem recomenda dosagem.
 * Nº de bombas aceita decimais, para bombas parciais.
 

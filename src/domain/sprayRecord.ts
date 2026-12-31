@@ -1,3 +1,4 @@
+import type { Application } from './application';
 import type { CatalogType } from './catalogItem';
 
 /**
@@ -12,6 +13,7 @@ export type SprayRecordDraft = Record<CatalogType, string | null> & {
   /** Sprayer activation: one side and both sides. */
   isOneSideActive: boolean;
   isBothSidesActive: boolean;
+  applications: Application[];
 };
 
 export const EMPTY_DRAFT: SprayRecordDraft = {
@@ -24,7 +26,15 @@ export const EMPTY_DRAFT: SprayRecordDraft = {
   targets: null,
   isOneSideActive: false,
   isBothSidesActive: false,
+  applications: [],
 };
+
+export type Period = Pick<SprayRecordDraft, 'startDate' | 'endDate'>;
+
+/** Both ends are inclusive. A bound that is not filled in yet does not limit. */
+export function isWithinPeriod(date: string, { startDate, endDate }: Period): boolean {
+  return (!startDate || date >= startDate) && (!endDate || date <= endDate);
+}
 
 /** The end date may equal the start date, but never precede it. */
 export function isPeriodValid({ startDate, endDate }: SprayRecordDraft): boolean {

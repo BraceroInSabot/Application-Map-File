@@ -1,8 +1,10 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { createCatalog } from './application/catalog';
+import { createProductSuggestions } from './application/productSuggestions';
 import { createDatabase } from './infrastructure/database';
 import { createDexieCatalogRepository } from './infrastructure/dexieCatalogRepository';
+import { createDexieKnownProductRepository } from './infrastructure/dexieKnownProductRepository';
 import { App } from './ui/App';
 import './ui/styles/global.css';
 
@@ -11,10 +13,12 @@ if (!root) {
   throw new Error('Root element "#root" was not found.');
 }
 
-const catalog = createCatalog(createDexieCatalogRepository(createDatabase()));
+const database = createDatabase();
+const catalog = createCatalog(createDexieCatalogRepository(database));
+const products = createProductSuggestions(createDexieKnownProductRepository(database));
 
 createRoot(root).render(
   <StrictMode>
-    <App catalog={catalog} />
+    <App catalog={catalog} products={products} />
   </StrictMode>,
 );
