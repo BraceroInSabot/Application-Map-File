@@ -2,13 +2,14 @@ import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
 import { defineConfig } from 'vitest/config';
 
-const APP_NAME = 'Ficha de Pulverização';
+const APP_NAME = 'Ficheiro do Produtor';
 const THEME_COLOR = '#14532d';
 
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
   plugins: [
     react(),
-    VitePWA({
+    // The Android app carries its files inside the package: it needs no service worker.
+    mode !== 'android' && VitePWA({
       // A new version waits until the app is closed, so typed data is never reloaded away.
       registerType: 'prompt',
       injectRegister: 'auto',
@@ -17,7 +18,7 @@ export default defineConfig({
       workbox: { maximumFileSizeToCacheInBytes: 4 * 1024 * 1024 },
       manifest: {
         name: APP_NAME,
-        short_name: 'Fichas',
+        short_name: 'Ficheiro',
         description: 'Registro de pulverização em citricultura',
         lang: 'pt-BR',
         display: 'standalone',
@@ -35,4 +36,4 @@ export default defineConfig({
     environment: 'jsdom',
     setupFiles: ['./src/test-setup.ts'],
   },
-});
+}));

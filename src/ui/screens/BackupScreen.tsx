@@ -43,11 +43,14 @@ export function BackupScreen({ backup, onRestored }: BackupScreenProps) {
     };
   }, [backup, dataRevision]);
 
-  const save = (file: File) => {
-    download(file);
-    setMessage({ text: `${file.name} foi salvo nos downloads. Guarde uma cópia fora do aparelho.` });
-    backup.markExported().catch(console.error);
-  };
+  const save = (file: File) =>
+    download(file)
+      .then(async (isSaved) => {
+        if (!isSaved) return;
+        setMessage({ text: `${file.name} foi salvo. Guarde uma cópia fora do aparelho.` });
+        await backup.markExported();
+      })
+      .catch(fail('Não foi possível salvar o arquivo. Tente de novo.'));
 
   const share = (file: File) =>
     backup

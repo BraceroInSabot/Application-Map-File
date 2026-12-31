@@ -36,10 +36,11 @@ A mobile-first PWA to record citrus spraying sheets in the field: offline, no se
 |---|---|
 | UI | React + TypeScript (`strict: true`), Vite |
 | PWA / offline | `vite-plugin-pwa` (service worker and manifest) |
+| Android app | Native `WebView` shell in `android/`, built by `android/build.sh` without Gradle |
 | Local storage | IndexedDB through Dexie, with versioned migrations |
 | PDF | pdfmake, generated on the device, fonts bundled for offline use |
 | Tests | Vitest, React Testing Library, `fake-indexeddb` |
-| Hosting | Static files over HTTPS |
+| Hosting | Android: none, files are inside the APK. Web/iOS: static files over HTTPS |
 
 No backend, authentication, analytics or remote calls in this version. Ask before adding a dependency that is not listed.
 
@@ -182,3 +183,7 @@ These are proposals in the user stories, not confirmed decisions.
 - US-09 data model rule: `src/application/dataModel.ts` holds `DATA_VERSION` and the model. At startup, and on import, older data gets the missing keys and keeps every existing one. **Any change to stored keys must update the model and raise `DATA_VERSION`; never delete a key.**
 - US-09 decisions: browsers cannot target WhatsApp or Google Drive directly, so one button opens the share sheet. Where `.json` cannot be shared (Chrome on Android), a `.json.txt` copy is sent; import accepts both. The 30 days count from the last export, or from the first use if there was none.
 - US-09 pending: sharing and picking the file must be tested by hand on Android and iOS (needs HTTPS).
+- US-10 (installation and offline use, issue #1 as updated): the app is named "Ficheiro do Produtor", asks for persistent storage at startup, and ships as an Android APK (`br.com.bracero.ficheirodoprodutor`, version 1.0.0, Android 7 or later). No new npm dependency.
+- US-10 design: the APK serves the built files from `https://appassets.androidplatform.net` (**never change it**, the stored data belongs to that address), has no internet permission and no Android cloud backup. `npm run build:android` builds without the service worker. Saving and sharing files go through the `AndroidFiles` bridge (`src/infrastructure/androidFiles.ts`).
+- US-10 release rule: raise `VERSION_CODE` in `android/build.sh` and sign with the same key. `android/keystore/` is git-ignored (public repository) and must be backed up by the owner.
+- US-10 pending: install, airplane mode, update over an install, date pickers, signature, save, share and import must be tested on a real Android phone. The iPhone has no APK: it needs the PWA published over HTTPS. The icon in `public/` is still a placeholder.

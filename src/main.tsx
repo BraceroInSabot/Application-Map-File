@@ -10,6 +10,7 @@ import { createDexieBackupRepository } from './infrastructure/dexieBackupReposit
 import { createDexieCatalogRepository } from './infrastructure/dexieCatalogRepository';
 import { createDexieKnownProductRepository } from './infrastructure/dexieKnownProductRepository';
 import { createDexieSprayRecordRepository } from './infrastructure/dexieSprayRecordRepository';
+import { requestPersistentStorage } from './infrastructure/persistentStorage';
 import { canShareFile, shareFile } from './infrastructure/webShare';
 import { App } from './ui/App';
 import './ui/styles/global.css';
@@ -25,6 +26,8 @@ const root = document.getElementById('root');
 if (!root) {
   throw new Error('Root element "#root" was not found.');
 }
+
+requestPersistentStorage();
 
 const database = createDatabase();
 const catalog = createCatalog(createDexieCatalogRepository(database));
